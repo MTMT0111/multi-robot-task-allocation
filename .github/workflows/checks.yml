@@ -28,6 +28,12 @@ jobs:
           diff -q docs/pillars.svg /tmp/pillars.svg
           diff -q docs/depot.svg /tmp/depot.svg
           diff -q docs/sweep.csv /tmp/sweep.csv
+          python -m task_allocation.traffic examples/pillars.json --radius .15 --margin .05 > /tmp/check.json
+          python -m tools.traffic_study --svg /tmp/traffic.svg --csv /tmp/traffic.csv
+          python -m tools.extended_delays --csv /tmp/extended.csv
+          diff -q docs/traffic.svg /tmp/traffic.svg
+          diff -q docs/traffic.csv /tmp/traffic.csv
+          diff -q docs/extended.csv /tmp/extended.csv
 
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:

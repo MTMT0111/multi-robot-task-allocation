@@ -32,6 +32,31 @@ The nearest rule gives R1 four jobs and R2 three. In the optimal schedule R3 tak
 
 **How often does it help?** The [sweep](tools/sweep.py) varies only task locations, drawing seven distinct free cells excluding bases for each seed 0–99. Jobs retain their durations and skill requirements. The exact plan finished sooner in **93 layouts** and tied in seven. Median time saved across all 100 was **16 s**. In 81 layouts the fleet travelled farther. These are generated layouts on one map, with no physical timing measurements.
 
+## Can all three robots leave at once?
+
+Only **36 of 100** optimal schedules maintained the requested spacing at simultaneous departure. Holding the paths and assignments fixed, integer start delays of 0–12 seconds resolved another 43. In the example below R1 waits nine seconds, but the last robot finishes only three seconds later.
+
+![Departure delays prevent a crossing conflict on the first resolvable layout](docs/traffic.svg)
+
+| Departure policy | Layouts meeting the spacing rule | Cost for the newly resolved layouts |
+| --- | ---: | --- |
+| All start together | 36 / 100 | No delay |
+| Up to 12 s per robot | 79 / 100 | Median makespan increase 2 s, 16 of 43 unchanged |
+| Up to 60 s per robot | 97 / 100 | Median increase 13 s for the next 18 |
+| Up to 120 s per robot | 97 / 100 | No additional solutions |
+
+```sh
+python -m task_allocation.traffic examples/pillars.json --radius .15 --margin .05
+python -m tools.traffic_study --csv traffic.csv --svg traffic.svg
+python -m tools.extended_delays --csv extended.csv
+```
+
+The first command checks the original layout, which already has 1.20 m minimum separation. The other commands replay [100 relocations](docs/traffic.csv) and [the 21 cases unresolved at 12 seconds](docs/extended.csv). The delay step is one second. The [coordinator](task_allocation/traffic.py) minimizes completion time, then total delay. At equal cost it selects the earliest delay vector in robot ID order.
+
+Each robot is a disc of radius 0.15 m. A 0.05 m extra gap means centers must stay at least 0.35 m apart. Robots occupy their bases while waiting and their endpoints after finishing. On each interval of constant relative velocity the checker minimizes squared separation analytically, including service stops and crossings between timestamps. [An independent check](tests/test_traffic_study.py) enumerates all 219,700 joint starts in the 12-second study.
+
+**Why three remain.** For seeds 11, 63 and 83, a pair cannot keep 0.35 m on these paths even with continuous departure times. The [bound](tools/extended_delays.py) samples relative delays every 0.5 s and uses a close encounter at each lag. Shifting to the nearest tested lag moves one robot at most 0.05 m at 0.2 m/s. Once routes cease to overlap in time, further delay only extends stationary waits. Including the allowance, upper bounds on the best achievable minimum separation are 0.050, 0.250 and 0.333 m respectively. These layouts need a different path, assignment or an intermediate wait.
+
 ## What the optimizer solves
 
 - All robots start at time zero. Each independent job needs exactly one capable robot. A route's time equals path length divided by robot speed plus service times. Return travel counts when enabled.
@@ -41,7 +66,7 @@ The nearest rule gives R1 four jobs and R2 three. In the optimal schedule R3 tak
 
 The [map generator](tools/make_pillars.py) combines 4 × 4 fine pixels into 20 cm tiles. An entire tile must clear blocked or unknown space and map edges by more than 15 cm. This leaves 249 traversable tiles. Starts, service times, skills and speeds are synthetic. The two special roles draw on [LCOS-R](https://github.com/MTMT0111/lcosr-lunar-construction-system/blob/main/src/lcosr_multi_robot/config/role_rules.yaml).
 
-**Planning boundary.** Routes are independent. The model excludes inter-robot collisions, acceleration, turning time, battery use and shared resources. Check these separately before execution. [Rover Clearance](https://github.com/MTMT0111/rover-clearance) evaluates clearances on timestamped trajectories.
+**Planning boundary.** The assignment solver optimizes independent routes. Run the traffic checker separately to coordinate departure times. Neither stage models acceleration, turning time, tracking errors, battery use or shared equipment. These are simulated schedules. [Rover Clearance](https://github.com/MTMT0111/rover-clearance) evaluates rectangular footprints on timestamped trajectories.
 
 ## Your scenario
 
