@@ -1,0 +1,22 @@
+{
+  "name": "Depot shelves",
+  "grid": [
+    ".........",
+    "..##.##..",
+    ".........",
+    "..##.##..",
+    "........."
+  ],
+  "cell_size_m": 1,
+  "return_to_base": false,
+  "robots": [
+    {"id": "R1", "start": [0, 2], "speed_mps": 1},
+    {"id": "R2", "start": [8, 2], "speed_mps": 1}
+  ],
+  "tasks": [
+    {"id": "A", "cell": [1, 1], "service_s": 12},
+    {"id": "B", "cell": [3, 0], "service_s": 4},
+    {"id": "C", "cell": [7, 1], "service_s": 2},
+    {"id": "D", "cell": [7, 3], "service_s": 2}
+  ]
+}

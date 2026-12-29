@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-robot-task-allocation"
+version = "0.1.0"
+description = "Optimize independent service routes for small heterogeneous robot fleets on occupancy grids."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+multi-robot-task-allocation = "task_allocation.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/MTMT0111/multi-robot-task-allocation"
+
+[tool.setuptools]
+packages = ["task_allocation"]

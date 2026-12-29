@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 658" width="1280" height="658" font-family="Arial, sans-serif" role="img">
+<title>Depot shelves · Finish at last task</title>
+<desc>Nearest-pair greedy finishes in 21 s. Exact finishes in 17 s. The map shows exact routes. Schedules share a time scale. Light segments indicate travel and dark segments service.</desc>
+<rect x="0.000" y="0.000" width="1280.000" height="658.000" rx="0" fill="#f7fafb"/>
+<rect x="0.000" y="0.000" width="1280.000" height="145.000" rx="0" fill="#132f43"/>
+<text x="36.000" y="36.000" font-size="16" fill="#82e4ce" font-weight="700" text-anchor="start">MULTI-ROBOT TASK ALLOCATION</text>
+<text x="35.000" y="86.000" font-size="40" fill="white" font-weight="700" text-anchor="start">Depot shelves</text>
+<text x="36.000" y="122.000" font-size="19" fill="#dae5eb" font-weight="400" text-anchor="start">2 robots   ·   4 tasks   ·   Finish at last task</text>
+<text x="646.000" y="36.000" font-size="16" fill="#82e4ce" font-weight="700" text-anchor="start">GREEDY · NEAREST</text>
+<text x="646.000" y="86.000" font-size="40" fill="white" font-weight="700" text-anchor="start">21 s</text>
+<text x="646.000" y="122.000" font-size="19" fill="#dae5eb" font-weight="400" text-anchor="start">9 m total</text>
+<text x="854.000" y="36.000" font-size="16" fill="#82e4ce" font-weight="700" text-anchor="start">EXACT</text>
+<text x="854.000" y="86.000" font-size="40" fill="white" font-weight="700" text-anchor="start">17 s</text>
+<text x="854.000" y="122.000" font-size="19" fill="#dae5eb" font-weight="400" text-anchor="start">11 m total</text>
+<text x="1062.000" y="36.000" font-size="16" fill="#82e4ce" font-weight="700" text-anchor="start">TIME SAVED</text>
+<text x="1062.000" y="86.000" font-size="40" fill="white" font-weight="700" text-anchor="start">4 s</text>
+<text x="1062.000" y="122.000" font-size="19" fill="#dae5eb" font-weight="400" text-anchor="start">19.0%</text>
+<text x="36.000" y="191.000" font-size="25" fill="#132f43" font-weight="700" text-anchor="start">Exact routes</text>
+<rect x="270.000" y="175.000" width="16.000" height="16.000" rx="3" fill="#132f43"/>
+<circle cx="379.000" cy="183.000" r="8.000" fill="white" stroke="#132f43" stroke-width="3.000"/>
+<rect x="467.000" y="175.000" width="16.000" height="16.000" rx="0" fill="#bdcfd9"/>
+<text x="294.000" y="190.000" font-size="17" fill="#445e70" font-weight="400" text-anchor="start">Start</text>
+<text x="395.000" y="190.000" font-size="17" fill="#445e70" font-weight="400" text-anchor="start">Task</text>
+<text x="491.000" y="190.000" font-size="17" fill="#445e70" font-weight="400" text-anchor="start">Blocked</text>
+<rect x="35.500" y="246.833" width="557.000" height="310.333" rx="0" fill="#bdcfd9"/>
+<g transform="translate(36.500000 247.833333) scale(61.666666667)" shape-rendering="crispEdges">
+<path d="M0 0h9v1h-9ZM0 1h2v1h-2ZM4 1h1v1h-1ZM7 1h2v1h-2ZM0 2h9v1h-9ZM0 3h2v1h-2ZM4 3h1v1h-1ZM7 3h2v1h-2ZM0 4h9v1h-9Z" fill="white"/>
+<path d="M1 0v5M2 0v5M3 0v5M4 0v5M5 0v5M6 0v5M7 0v5M8 0v5M0 1h9M0 2h9M0 3h9M0 4h9" stroke="#132f43" opacity=".07" stroke-width="0.0162162"/>
+</g>
+<polyline fill="none" stroke="#007064" stroke-width="7.000" stroke-linejoin="round" points="67.333,402.000 129.000,402.000 129.000,340.333"><title>R1 · 2 m</title></polyline>
+<polyline fill="none" stroke="#2754ac" stroke-width="7.000" stroke-linejoin="round" points="560.667,402.000 560.667,463.667 499.000,463.667 499.000,402.000 499.000,340.333 499.000,278.667 437.333,278.667 375.667,278.667 314.000,278.667 252.333,278.667"><title>R2 · 9 m</title></polyline>
+<g><title>Start R1</title>
+<rect x="49.333" y="384.000" width="36.000" height="36.000" rx="4" fill="#007064"/>
+<text x="67.333" y="408.300" font-size="18" fill="white" font-weight="700" text-anchor="middle">R1</text>
+</g>
+<g><title>Task A</title>
+<circle cx="129.000" cy="340.333" r="18.000" fill="white" stroke="#007064" stroke-width="3.000"/>
+<text x="129.000" y="346.633" font-size="18" fill="#007064" font-weight="700" text-anchor="middle">A</text>
+</g>
+<g><title>Start R2</title>
+<rect x="542.667" y="384.000" width="36.000" height="36.000" rx="4" fill="#2754ac"/>
+<text x="560.667" y="408.300" font-size="18" fill="white" font-weight="700" text-anchor="middle">R2</text>
+</g>
+<g><title>Task D</title>
+<circle cx="499.000" cy="463.667" r="18.000" fill="white" stroke="#2754ac" stroke-width="3.000"/>
+<text x="499.000" y="469.967" font-size="18" fill="#2754ac" font-weight="700" text-anchor="middle">D</text>
+</g>
+<g><title>Task C</title>
+<circle cx="499.000" cy="340.333" r="18.000" fill="white" stroke="#2754ac" stroke-width="3.000"/>
+<text x="499.000" y="346.633" font-size="18" fill="#2754ac" font-weight="700" text-anchor="middle">C</text>
+</g>
+<g><title>Task B</title>
+<circle cx="252.333" cy="278.667" r="18.000" fill="white" stroke="#2754ac" stroke-width="3.000"/>
+<text x="252.333" y="284.967" font-size="18" fill="#2754ac" font-weight="700" text-anchor="middle">B</text>
+</g>
+<text x="646.000" y="191.000" font-size="25" fill="#132f43" font-weight="700" text-anchor="start">Time by robot</text>
+<rect x="1037.000" y="176.000" width="21.000" height="14.000" rx="2" fill="#dae5eb"/>
+<text x="1066.000" y="190.000" font-size="17" fill="#445e70" font-weight="400" text-anchor="start">Travel</text>
+<rect x="1142.000" y="176.000" width="21.000" height="14.000" rx="2" fill="#132f43"/>
+<text x="1171.000" y="190.000" font-size="17" fill="#445e70" font-weight="400" text-anchor="start">Service</text>
+<text x="735.000" y="230.000" font-size="15" fill="#445e70" font-weight="400" text-anchor="middle">0</text>
+<text x="839.250" y="230.000" font-size="15" fill="#445e70" font-weight="400" text-anchor="middle">5.25</text>
+<text x="943.500" y="230.000" font-size="15" fill="#445e70" font-weight="400" text-anchor="middle">10.5</text>
+<text x="1047.750" y="230.000" font-size="15" fill="#445e70" font-weight="400" text-anchor="middle">15.75</text>
+<text x="1152.000" y="230.000" font-size="15" fill="#445e70" font-weight="400" text-anchor="middle">21</text>
+<text x="1244.000" y="230.000" font-size="15" fill="#445e70" font-weight="400" text-anchor="end">Seconds</text>
+<rect x="646.000" y="244.000" width="598.000" height="1.000" rx="0" fill="#cbd9e1"/>
+<rect x="646.000" y="259.000" width="44.000" height="29.000" rx="5" fill="#007064"/>
+<text x="668.000" y="280.000" font-size="17" fill="white" font-weight="700" text-anchor="middle">R1</text>
+<text x="703.000" y="280.000" font-size="18" fill="#132f43" font-weight="700" text-anchor="start">A</text>
+<text x="1244.000" y="280.000" font-size="17" fill="#445e70" font-weight="400" text-anchor="end">2 m   ·   2 s travel + 12 s service</text>
+<g><title>R1 · Greedy · A → B</title>
+<text x="646.000" y="321.000" font-size="17" fill="#445e70" font-weight="400" text-anchor="start">Greedy</text>
+<rect x="735.000" y="299.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="839.250" y="299.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="943.500" y="299.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="1047.750" y="299.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="1152.000" y="299.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="735.000" y="302.000" width="417.000" height="26.000" rx="0" fill="#dae5eb"/>
+<rect x="774.714" y="302.000" width="238.286" height="26.000" rx="0" fill="#007064"/>
+<text x="893.857" y="321.000" font-size="16" fill="white" font-weight="700" text-anchor="middle">A</text>
+<rect x="1072.571" y="302.000" width="79.429" height="26.000" rx="0" fill="#007064"/>
+<text x="1112.286" y="321.000" font-size="16" fill="white" font-weight="700" text-anchor="middle">B</text>
+<text x="1244.000" y="321.000" font-size="18" fill="#132f43" font-weight="400" text-anchor="end">21 s</text>
+</g>
+<g><title>R1 · Exact · A</title>
+<text x="646.000" y="360.000" font-size="17" fill="#132f43" font-weight="700" text-anchor="start">Exact</text>
+<rect x="735.000" y="338.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="839.250" y="338.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="943.500" y="338.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="1047.750" y="338.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="1152.000" y="338.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="735.000" y="341.000" width="278.000" height="26.000" rx="0" fill="#dae5eb"/>
+<rect x="774.714" y="341.000" width="238.286" height="26.000" rx="0" fill="#007064"/>
+<text x="893.857" y="360.000" font-size="16" fill="white" font-weight="700" text-anchor="middle">A</text>
+<text x="1244.000" y="360.000" font-size="18" fill="#132f43" font-weight="700" text-anchor="end">14 s</text>
+</g>
+<rect x="646.000" y="429.000" width="598.000" height="1.000" rx="0" fill="#cbd9e1"/>
+<rect x="646.000" y="444.000" width="44.000" height="29.000" rx="5" fill="#2754ac"/>
+<text x="668.000" y="465.000" font-size="17" fill="white" font-weight="700" text-anchor="middle">R2</text>
+<text x="703.000" y="465.000" font-size="18" fill="#132f43" font-weight="700" text-anchor="start">D → C → B</text>
+<text x="1244.000" y="465.000" font-size="17" fill="#445e70" font-weight="400" text-anchor="end">9 m   ·   9 s travel + 8 s service</text>
+<g><title>R2 · Greedy · C → D</title>
+<text x="646.000" y="506.000" font-size="17" fill="#445e70" font-weight="400" text-anchor="start">Greedy</text>
+<rect x="735.000" y="484.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="839.250" y="484.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="943.500" y="484.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="1047.750" y="484.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="1152.000" y="484.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="735.000" y="487.000" width="158.857" height="26.000" rx="0" fill="#dae5eb"/>
+<rect x="774.714" y="487.000" width="39.714" height="26.000" rx="0" fill="#2754ac"/>
+<text x="794.571" y="506.000" font-size="16" fill="white" font-weight="700" text-anchor="middle">C</text>
+<rect x="854.143" y="487.000" width="39.714" height="26.000" rx="0" fill="#2754ac"/>
+<text x="874.000" y="506.000" font-size="16" fill="white" font-weight="700" text-anchor="middle">D</text>
+<text x="1244.000" y="506.000" font-size="18" fill="#132f43" font-weight="400" text-anchor="end">8 s</text>
+</g>
+<g><title>R2 · Exact · D → C → B</title>
+<text x="646.000" y="545.000" font-size="17" fill="#132f43" font-weight="700" text-anchor="start">Exact</text>
+<rect x="735.000" y="523.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="839.250" y="523.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="943.500" y="523.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="1047.750" y="523.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="1152.000" y="523.000" width="1.000" height="32.000" rx="0" fill="#cad9e1"/>
+<rect x="735.000" y="526.000" width="337.571" height="26.000" rx="0" fill="#dae5eb"/>
+<rect x="774.714" y="526.000" width="39.714" height="26.000" rx="0" fill="#2754ac"/>
+<text x="794.571" y="545.000" font-size="16" fill="white" font-weight="700" text-anchor="middle">D</text>
+<rect x="854.143" y="526.000" width="39.714" height="26.000" rx="0" fill="#2754ac"/>
+<text x="874.000" y="545.000" font-size="16" fill="white" font-weight="700" text-anchor="middle">C</text>
+<rect x="993.143" y="526.000" width="79.429" height="26.000" rx="0" fill="#2754ac"/>
+<text x="1032.857" y="545.000" font-size="16" fill="white" font-weight="700" text-anchor="middle">B</text>
+<text x="1244.000" y="545.000" font-size="18" fill="#132f43" font-weight="700" text-anchor="end">17 s</text>
+</g>
+<rect x="36.000" y="606.000" width="1208.000" height="1.000" rx="0" fill="#cbd9e1"/>
+<text x="36.000" y="639.000" font-size="17" fill="#445e70" font-weight="400" text-anchor="start">9 × 5 grid   ·   1 m per cell</text>
+<text x="1244.000" y="639.000" font-size="17" fill="#445e70" font-weight="400" text-anchor="end">Independent routes. Robot conflicts are unchecked.</text>
+</svg>
