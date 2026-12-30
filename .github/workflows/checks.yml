@@ -16,6 +16,12 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: MTMT0111/ros2-turtlebot3-autonomous-robot
+          ref: 5c00d19e09c9844cb2c625e2f83e8e71daf3c611
+          path: turtle
+          persist-credentials: false
       - name: Install the package and run tests
         run: |
           python -m pip install .
@@ -35,12 +41,18 @@ jobs:
           diff -q docs/traffic.csv /tmp/traffic.csv
           diff -q docs/extended.csv /tmp/extended.csv
 
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          repository: MTMT0111/ros2-turtlebot3-autonomous-robot
-          ref: 5c00d19e09c9844cb2c625e2f83e8e71daf3c611
-          path: turtle
-          persist-credentials: false
+      - name: Resolve the three conflicts and audit the Gazebo recordings
+        run: |
+          python -m tools.replan_study --svg /tmp/replanned.svg --csv /tmp/replanned.csv
+          diff -q docs/replanned.csv /tmp/replanned.csv
+          diff -q docs/replanned.svg /tmp/replanned.svg
+          python -m experiments.gazebo.replay --map turtle/maps/my_map_trinary.yaml > /tmp/fleet.csv
+          diff -q docs/fleet.csv /tmp/fleet.csv
+          python -m tools.fleet_figure --svg /tmp/fleet.svg
+          diff -q docs/fleet.svg /tmp/fleet.svg
+          python -m tools.fleet_player --html /tmp/fleet.html
+          python -m zipfile -e docs/fleet-player.zip /tmp/download
+          cmp /tmp/fleet.html /tmp/download/fleet.html
       - name: Regenerate the navigation grid from the pinned TurtleBot3 map
         run: |
           python tools/make_pillars.py turtle/maps/my_map_trinary.yaml > /tmp/recreated.json

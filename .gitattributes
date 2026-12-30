@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.pgm binary
+*.gz binary
+*.zip binary

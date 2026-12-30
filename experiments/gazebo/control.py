@@ -43,7 +43,8 @@ class Fleet:
 
     def __init__(self, plan):
         self.paths = {r['robot_id']: [xy(c) for c in r['cells']] for r in plan['routes']}
-        if set(self.paths) != set(ROBOTS) or not all(self.paths.values()):
+        if (len(plan['routes']) != len(ROBOTS) or set(self.paths) != set(ROBOTS)
+                or not all(self.paths.values())):
             raise ValueError('Expected a nonempty trajectory for each of R1, R2, R3')
         self.finish = max(map(len, self.paths.values())) - 1
         self.tick = 0
@@ -60,6 +61,8 @@ class Fleet:
         return self.tick == self.finish and bool(self.boundaries)
 
     def step(self, stamp, poses):
+        if type(stamp) is not int or stamp < 0:
+            raise ValueError('Expected a nonnegative integer simulation stamp')
         if set(poses) != set(ROBOTS) or not all(len(p) == 3 and all(map(isfinite, p))
                                                 for p in poses.values()):
             raise ValueError('Incomplete or invalid synchronized poses')

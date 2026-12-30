@@ -2,7 +2,25 @@
 
 [English](README.md) · [![Replay checks](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml/badge.svg)](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml) · [100 组明细](docs/sweep.csv)
 
-**多走 2.4 米，能否让团队提前半分钟收工？** 九柱地图中，三台车要完成七项任务并返回各自起点。按最近距离派单时，第三台车全程闲置。重新分配任务后，最后一台车的完工时间从 98 秒降至 68 秒，车队总里程从 19.2 米增至 21.6 米。
+**三台车同时执行任务，能否一直保持足够的间距？** 九柱地图的 100 组布局中，97 组可以沿原路线同时或错峰出发。剩下三组保留原分工和访问顺序，改道或中途等待，再让三台差速车在同一个 Gazebo 世界里执行。
+
+**[下载离线回放](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/fleet-player.zip)** · [原始位姿和速度指令](examples/fleet) · [仿真运行记录](https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/52714777138) · [复现实验](experiments/gazebo)
+
+解压后用浏览器打开 `fleet.html`。选择第 11 组，跳到最近时刻，可以看到第 29.64 秒 R2 与 R3 的车身边缘相距 **9.99 厘米**，要求至少留出 5 厘米。
+
+![三次仿真轨迹、最近车对和实测完工时间](docs/fleet.svg)
+
+| 布局 | 计划完工 | 仿真完工 | 车身之间最小净距 | 车身离墙最小净距 |
+| --- | ---: | ---: | ---: | ---: |
+| 11 | 66 秒 | 116.60 秒 | 9.99 厘米 | 14.38 厘米 |
+| 63 | 56 秒 | 97.58 秒 | 26.56 厘米 | 14.39 厘米 |
+| 83 | 78 秒 | 126.18 秒 | 10.45 厘米 | 14.37 厘米 |
+
+三组共 21 次到点停留、9 次返场均通过[回放核验](docs/fleet.csv)。每一步都要等三台车到位，转向、制动、停稳和等待队友都会增加耗时。车身中心相对当前规划线段的最大偏离为 5.60 毫米。每组只运行一次，控制器直接使用 50 Hz 仿真世界位姿。其余 97 组只做了几何检查。
+
+## 多走 2.4 米，能否让团队提前半分钟收工？
+
+九柱地图中，三台车要完成七项任务并返回各自起点。按最近距离派单时，第三台车全程闲置。重新分配任务后，最后一台车的完工时间从 98 秒降至 68 秒，车队总里程从 19.2 米增至 21.6 米。
 
 ![九柱地图上的最优路线与两种方法的时间对比](docs/pillars.svg)
 
@@ -45,6 +63,22 @@ python -m tools.extended_delays --csv extended.csv
 
 第 11、63、83 号布局必须改变路径、分工或引入中途等待。对固定路线每隔 0.5 秒检查一次相对出发时差，任意时差到最近检测点最多 0.25 秒，按 0.2 米/秒折算最多偏离 5 厘米。即便加上这部分，三组中受限车对能达到的最小间距上界也只有 5、25、33.3 厘米。[计算与检验](tools/extended_delays.py)
 
+## 三组冲突如何解决
+
+[时空 A*](task_allocation/replan.py) 尝试三台车的六种优先顺序，允许车辆换路或原地等待。每个规划步预留整条线段和两个端点，允许车辆在这一步内以不同进度行驶。规划时要求中心距离至少 40 厘米，比执行要求的 35 厘米多留 5 厘米余量。
+
+![三组改道、等待和到达时间变化](docs/replanned.svg)
+
+第 11 和 63 组只需改道。第 83 组的 R2 还需要分两次等 2 步和 14 步，**任务 D 从第 27 步推迟到第 43 步**。最后返场的仍是 R3，用时 78 步。三组的计划总里程与车队计划完工时间均不变。[逐项对照 21 次到达时间](docs/replanned.csv)
+
+```sh
+python -m tools.replan_study --svg replanned.svg --csv replanned.csv
+python -m experiments.gazebo.replay
+python -m tools.fleet_player --html fleet.html
+```
+
+可用 `python -m task_allocation.replan examples/pillars.json --separation .40 --max-ticks 180` 检查自己的场景。这一步支持至多三台车，要求每秒一格、整秒服务、必须返场。按优先级逐车规划可能遗漏可行解，搜索失败不能证明全局无解。
+
 ## 求解方法与边界
 
 1. 四邻域广度优先搜索计算可达距离。最近优先法选择当前最近的可行车与任务组合，平局时依次比较服务完成时间和编号。
@@ -55,4 +89,4 @@ python -m tools.extended_delays --csv extended.csv
 
 可从 [depot.json](examples/depot.json) 开始修改。`.` 表示通路，`#` 表示障碍，`[x,y]` 从左上角向右、向下递增。`return_to_base` 决定是否返场，`requires` 列出的能力须全部包含在车辆的 `capabilities` 中。上限为 6 台车、12 项任务、4,096 个网格。
 
-分工求解器先按独立路线计算，再用间距工具检查错峰出发。模型未处理加减速、转向耗时、跟踪误差、电量和共享资源，尚未通过多车实跑验证。运行 `python -m unittest discover -s tests -v` 可复核分工、路线和错峰实验。
+分工和错峰阶段没有计算加减速、转向耗时、跟踪误差、电量和共享资源。三车仿真单独测量了执行时间与轨迹偏差，尚未做实车验证。运行 `python -m unittest discover -s tests -v` 可复核分工、路线、错峰、重规划和仿真记录。

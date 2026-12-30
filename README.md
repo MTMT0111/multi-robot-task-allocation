@@ -2,7 +2,25 @@
 
 [![Replay checks](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml/badge.svg)](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml) · [中文说明](README.zh-CN.md) · [Solver](task_allocation/core.py) · [100 layouts](docs/sweep.csv)
 
-**When is it worth driving farther?** Three robots must complete seven jobs and return home. On a grid derived from a [TurtleBot3 map](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/5c00d19e09c9844cb2c625e2f83e8e71daf3c611/maps), nearest-first dispatch leaves one robot idle. The exact schedule finishes **30 seconds earlier** by sending the fleet **2.4 metres farther** in total.
+**Can three robots follow their schedules without getting too close?** On 100 layouts of a [TurtleBot3 map](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/5c00d19e09c9844cb2c625e2f83e8e71daf3c611/maps), adjusting departure times worked for 97. For the remaining three, I kept the assignments and visit orders, replanned the paths and drove all three robots together in Gazebo.
+
+**[Download the offline player](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/fleet-player.zip)** · [Recorded poses and commands](examples/fleet) · [Run log](https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/52714777138) · [Reproduce the drives](experiments/gazebo)
+
+Extract the ZIP and open `fleet.html` in a browser. Jump to the closest pass on layout 11. At 29.64 s the bodies were **9.99 cm apart**, against a 5 cm requirement.
+
+![Three simultaneous Gazebo drives, their closest passes and actual completion times](docs/fleet.svg)
+
+| Layout | Planned finish | Gazebo finish | Minimum body gap | Minimum wall gap |
+| --- | ---: | ---: | ---: | ---: |
+| 11 | 66 s | 116.60 s | 9.99 cm | 14.38 cm |
+| 63 | 56 s | 97.58 s | 26.56 cm | 14.39 cm |
+| 83 | 78 s | 126.18 s | 10.45 cm | 14.37 cm |
+
+All 21 service intervals and nine returns passed the [replay checks](docs/fleet.csv). The controller waits for every robot at each grid step. Turning, braking, settling and waiting for teammates all count towards simulation time. The largest observed deviation from a reserved segment was 5.60 mm. The three trials used simulated world poses at 50 Hz, one run per layout. The other 97 layouts were checked geometrically.
+
+## When is it worth driving farther?
+
+In the original seven-job scenario, nearest-first dispatch leaves one robot idle. The exact schedule finishes **30 seconds earlier** by sending the fleet **2.4 metres farther** in total.
 
 ![The task map and per-robot timelines for nearest dispatch and exact allocation](docs/pillars.svg)
 
@@ -57,6 +75,22 @@ Each robot is a disc of radius 0.15 m. A 0.05 m extra gap means centers must sta
 
 **Why three remain.** For seeds 11, 63 and 83, a pair cannot keep 0.35 m on these paths even with continuous departure times. The [bound](tools/extended_delays.py) samples relative delays every 0.5 s and uses a close encounter at each lag. Shifting to the nearest tested lag moves one robot at most 0.05 m at 0.2 m/s. Once routes cease to overlap in time, further delay only extends stationary waits. Including the allowance, upper bounds on the best achievable minimum separation are 0.050, 0.250 and 0.333 m respectively. These layouts need a different path, assignment or an intermediate wait.
 
+## How the three paths were repaired
+
+The [space-time A* search](task_allocation/replan.py) tries all six robot priority orders. A robot can wait or take a different grid edge. Each step reserves the entire segment, including both ends, so robots may move at different speeds within a step. Centers must stay 40 cm apart in the plan. This leaves 5 cm for tracking error beyond the 35 cm execution requirement.
+
+![Replanned paths and service changes for layouts 11, 63 and 83](docs/replanned.svg)
+
+Layouts 11 and 63 needed only changes of path. In 83, R2 also waits for two and then fourteen ticks. **Job D moves from tick 27 to 43**. R3 still finishes last at tick 78. All three plans retain their original total distance and nominal fleet finish. [Compare the 21 arrival times](docs/replanned.csv).
+
+```sh
+python -m tools.replan_study --svg replanned.svg --csv replanned.csv
+python -m experiments.gazebo.replay
+python -m tools.fleet_player --html fleet.html
+```
+
+For another scenario, run `python -m task_allocation.replan examples/pillars.json --separation .40 --max-ticks 180`. This stage supports up to three robots at one cell per second, whole-second service and mandatory return. Prioritized planning can miss valid solutions. A failed search only rules out the plans it tried.
+
 ## What the optimizer solves
 
 - All robots start at time zero. Each independent job needs exactly one capable robot. A route's time equals path length divided by robot speed plus service times. Return travel counts when enabled.
@@ -66,7 +100,7 @@ Each robot is a disc of radius 0.15 m. A 0.05 m extra gap means centers must sta
 
 The [map generator](tools/make_pillars.py) combines 4 × 4 fine pixels into 20 cm tiles. An entire tile must clear blocked or unknown space and map edges by more than 15 cm. This leaves 249 traversable tiles. Starts, service times, skills and speeds are synthetic. The two special roles draw on [LCOS-R](https://github.com/MTMT0111/lcosr-lunar-construction-system/blob/main/src/lcosr_multi_robot/config/role_rules.yaml).
 
-**Planning boundary.** The assignment solver optimizes independent routes. Run the traffic checker separately to coordinate departure times. Neither stage models acceleration, turning time, tracking errors, battery use or shared equipment. These are simulated schedules. [Rover Clearance](https://github.com/MTMT0111/rover-clearance) evaluates rectangular footprints on timestamped trajectories.
+**Planning boundary.** The assignment solver optimizes independent routes. The traffic checker coordinates departure times separately. Both omit acceleration, turns, tracking errors, battery use and shared equipment. Only the three Gazebo trials measure motion under feedback. [Rover Clearance](https://github.com/MTMT0111/rover-clearance) evaluates rectangular footprints on timestamped trajectories.
 
 ## Your scenario
 

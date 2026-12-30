@@ -36,6 +36,9 @@ jobs:
         run: |
           source /opt/ros/humble/setup.bash
           bash experiments/gazebo/run.sh ${{ matrix.seed }} turtle/maps/my_map_trinary.yaml trial
+      - name: Verify commands, service, separation and wall clearance
+        run: |
+          python3 -m experiments.gazebo.replay --trace trial/poses.csv --seed ${{ matrix.seed }} --map turtle/maps/my_map_trinary.yaml | tee trial/audit.csv
       - name: Save the plan, telemetry, SDF and simulator log
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Fleet replay · Gazebo Classic</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.4 system-ui,sans-serif;color:#132f43;background:#eef4f6;--ink:#132f43;--teal:#007064;--gray:#496578;--line:#d6e3e8;font-variant-numeric:tabular-nums}
+body,h1,h2,p{margin:0}button,select{font:inherit;color:inherit;background:white;border:1px solid #ccdce3;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:650}
+button:hover,select:hover{background:#e8f4f2}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e99736;outline-offset:3px}
+.wrap{width:min(1160px,94%);margin:auto}.row,nav,.stats,.controls,.meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{background:var(--ink);color:white;padding:22px 0 25px}.kicker,.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#95e5ce}
+h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.045em;line-height:1.2;margin-top:4px}
+nav{padding:4px;border-radius:11px;background:#092337;gap:4px}nav button{border:none;background:none;color:#c5d8e2;white-space:nowrap}
+nav button:hover{background:#284a5d}nav [aria-pressed=true]{background:#91e8d3;color:#103847}
+.stats{margin-top:21px;border-top:1px solid #375467;padding-top:18px;gap:20px}
+.stats>div{flex:1;min-width:0}.stats b{display:block;font-size:clamp(23px,3vw,31px);line-height:1.25;letter-spacing:-.03em;margin:2px 0}
+.stats small{font-size:13px;color:#cee0e9}.stats .label{display:block}
+main{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding:22px 0 15px}
+section{min-width:0;border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden;box-shadow:0 3px 9px #16394807}
+h2{font-size:17px;letter-spacing:-.02em}.meta{font-size:13px;color:var(--gray)}.meta h2{color:var(--ink)}
+.map{background:#dbe7ec;display:flex;flex-direction:column}
+.map .meta,.legend{background:white;padding:15px 20px}
+#view{display:block;width:100%;height:100%;min-height:0;position:absolute;inset:0}
+.well{position:relative;flex:1;min-height:424px}
+.legend{font-size:12px;display:flex;gap:20px;align-items:center;color:var(--gray);justify-content:center;flex-wrap:wrap}
+.legend b{margin-right:5px;color:var(--ink);font-size:14px}
+.side{padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.track{position:relative;height:84px;margin:0 8px 19px;cursor:pointer}
+#wave{width:100%;height:84px;display:block}
+#scrub{position:absolute;bottom:-12px;left:-8px;width:calc(100% + 16px);margin:0;accent-color:var(--teal);height:24px;cursor:pointer}
+.ticks{font-size:12px;color:var(--gray);padding-top:12px}
+.controls{gap:6px}.controls button,.controls select{height:43px;padding:8px 11px;font-size:14px}
+.controls #play{background:var(--teal);color:white;border:none;min-width:91px}.controls #play:hover{background:#005a51}
+#reset{font-size:20px;line-height:1}#minimum{margin-left:auto}
+.readout{margin-top:3px;border-top:1px solid var(--line);padding-top:15px}
+.robot{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px;display:grid;grid-template-columns:45px 1fr auto;align-items:center;gap:9px}
+.tag{width:40px;text-align:center;background:var(--color);color:white;border-radius:7px;font-weight:750;padding:6px 0}
+.robot strong{font-size:14px}.robot small{display:block;color:var(--gray);font-size:12px}
+.jobs{display:flex;gap:5px}.jobs button{width:30px;height:32px;padding:0;border-radius:7px;font-size:13px;color:var(--color)}
+.jobs .done{color:white;background:var(--color);border-color:var(--color)}.jobs .active{outline:2px solid var(--color);outline-offset:0;background:#e9f0f3}
+.note{font-size:12px;color:var(--gray);margin-top:auto}.note strong{color:var(--ink)}
+footer{color:var(--gray);font-size:12px;padding-bottom:22px}
+@media(max-width:920px){main{grid-template-columns:1fr 1.05fr;gap:12px}.controls button,.controls select{padding:6px 8px;font-size:13px}.side{padding:16px}.legend{gap:8px}.robot{grid-template-columns:40px 1fr;gap:6px}.jobs{grid-column:2}.well{min-height:330px}}
+@media(max-width:780px){.wrap{max-width:590px}header{padding:15px 0}.brand{flex-wrap:wrap}nav{gap:0}nav button{font-size:13px;padding:9px}.stats{margin-top:13px;padding-top:12px;gap:8px;display:grid;grid-template-columns:1fr 1fr}.stats b{display:inline;font-size:21px}.stats small{margin-left:5px;font-size:11px}.label{font-size:10px}.stats .label{letter-spacing:.08em}main{grid-template-columns:1fr;padding:12px 0}.well{min-height:0;height:clamp(250px,79vw,415px);flex:auto}.legend{padding:8px;font-size:11px}.map .meta{padding:10px 15px}.robot{grid-template-columns:42px 1fr auto;gap:6px}.jobs{grid-column:auto}.side{gap:13px}.controls{flex-wrap:wrap}.controls #play{min-width:79px}#minimum{font-size:12px}.controls select{max-width:73px}.meta{font-size:12px}}
+@media(max-width:410px){.stats small{display:block;margin:1px 0 0}.jobs{grid-column:2}.robot{grid-template-columns:42px 1fr}.controls{gap:4px}.side{padding:12px}.legend b{margin-right:2px}.legend{gap:6px}#minimum{padding:6px}.controls #play{min-width:72px}}
+</style>
+<header><div class="wrap">
+  <div class="row brand"><div><div class="kicker">Gazebo Classic / Three robots</div><h1>Fleet replay</h1></div>
+  <nav id="seeds" aria-label="Recorded layout"></nav></div>
+  <div class="stats">
+    <div><span class="label">Simulation time</span><b id="time"></b><small id="duration"></small></div>
+    <div><span class="label">Closest body gap</span><b id="gap"></b><small id="pair"></small></div>
+    <div><span class="label">Jobs complete</span><b id="count"></b><small id="ticks"></small></div>
+    <div><span class="label">Fleet finish</span><b id="finish"></b><small id="delta"></small></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="map">
+    <div class="meta"><h2>World odometry</h2><span>20 cm planning grid</span></div>
+    <div class="well"><canvas id="view" aria-label="Recorded paths with heading arrows, service sites and nearest pair"></canvas></div>
+    <div class="legend"><span><b>➤</b>Heading</span><span><b>Ⓐ</b>Service site</span><span><b>✓</b>Complete</span><span><b>┄</b>Nearest pair</span></div>
+  </section>
+  <section class="side">
+    <div class="meta"><h2>Body gap</h2><span id="low"></span></div>
+    <div class="track"><canvas id="wave" aria-label="Closest body gap over the full run"></canvas>
+      <input id="scrub" type="range" min="0" value="0" step="1" aria-label="Recorded frame">
+      <div class="row ticks"><span>0 s</span><span id="end"></span></div>
+    </div>
+    <div class="controls">
+      <button id="play">▶ Play</button><button id="reset" aria-label="Restart at first sample" title="Restart">↺</button>
+      <select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select>
+      <button id="minimum">Closest pass</button>
+    </div>
+    <div class="readout"><div class="meta"><h2>Robot status</h2><span>Choose a job to seek</span></div><div id="robots"></div></div>
+    <p class="note"><strong>Service follows the recorded step count.</strong> Filled job buttons mark completed service. The gap is the nearest center distance minus both 15 cm body radii.</p>
+  </section>
+</main>
+<footer class="wrap">Offline replay · All synchronized samples through fleet completion. No interpolation. Positions rounded to 0.01 mm, headings to 0.0001 rad. Trails connect recorded centers. The shaded grid includes planning clearance.</footer>
+<script type="application/json" id="captures">__RECORDINGS__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), runs = JSON.parse($('captures').textContent);
+let run, frames, index, clock, last, playing=false, cards=[], graph;
+const seconds = n => (n/run.ns).toFixed(2)+' s';
+const gap = f => (f[2]/10000).toFixed(2)+' cm';
+function surface(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,3);
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+  }
+  const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  return [c,w,h];
+}
+function drawMap(f){
+  const [c,w,h]=surface($('view')), grid=run.grid;
+  const unit=Math.min(w/(grid[0].length-4),h/(grid.length-5));
+  c.translate((w-unit*grid[0].length)/2,(h-unit*grid.length)/2);
+  c.scale(unit,unit);
+  c.fillStyle='#fff';
+  grid.forEach((row,y)=>[...row].forEach((cell,x)=>{if(cell==='.')c.fillRect(x-.01,y-.01,1.02,1.02)}));
+  const x=(p,i)=>p[5+3*i]/(1e5*run.cell),y=(p,i)=>-p[6+3*i]/(1e5*run.cell);
+  c.lineCap=c.lineJoin='round';
+  run.robots.forEach((r,i)=>{
+    c.strokeStyle=r.color;c.lineWidth=.29;c.beginPath();
+    for(let k=0;k<=index;k++)c.lineTo(x(frames[k],i),y(frames[k],i));
+    c.stroke();
+  });
+  c.textAlign='center';c.textBaseline='middle';
+  run.robots.forEach(r=>r.visits.forEach(v=>{
+    const [a,b]=run.tasks[v.task_id],done=f[1]>=v.end_tick;
+    c.beginPath();c.arc(a+.5,b+.5,.49,0,Math.PI*2);
+    c.fillStyle=done?r.color:'white';c.fill();c.strokeStyle=r.color;c.lineWidth=.1;c.stroke();
+    c.fillStyle=done?'white':r.color;c.font='bold .76px sans-serif';c.fillText(done?'✓':v.task_id,a+.5,b+.54);
+  }));
+  c.beginPath();c.moveTo(x(f,f[3]),y(f,f[3]));c.lineTo(x(f,f[4]),y(f,f[4]));
+  c.strokeStyle='#264155';c.setLineDash([.2,.28]);c.lineWidth=.12;c.stroke();c.setLineDash([]);
+  run.robots.forEach((r,i)=>{
+    c.save();c.translate(x(f,i),y(f,i));c.rotate(-f[7+3*i]/1e4);
+    c.beginPath();c.arc(0,0,run.radius/run.cell,0,2*Math.PI);
+    c.fillStyle=r.color;c.fill();c.strokeStyle='white';c.lineWidth=.11;c.stroke();
+    c.beginPath();c.moveTo(.51,0);c.lineTo(-.32,-.36);c.lineTo(-.13,0);c.lineTo(-.32,.36);
+    c.closePath();c.fillStyle='white';c.fill();c.restore();
+  });
+}
+function drawGap(){
+  const [c,w,h]=surface($('wave')), pos=i=>w*frames[i][0]/frames.at(-1)[0];
+  if(!graph){
+    const peak=Math.max(...frames.map(f=>f[2]));
+    const y=f=>h-6-(h-13)*f[2]/peak;
+    graph={line:new Path2D(),low:y(frames[run.nearest])};
+    frames.forEach((f,i)=>graph.line.lineTo(pos(i),y(f)));
+  }
+  const area=new Path2D(graph.line);area.lineTo(w,h);area.lineTo(0,h);area.closePath();
+  c.fillStyle='#def2ed';c.fill(area);c.strokeStyle='#007064';c.lineWidth=2;c.stroke(graph.line);
+  c.fillStyle='#132f43';c.fillRect(pos(index)-1,0,2,h);
+  c.beginPath();c.arc(pos(run.nearest),graph.low,4,0,2*Math.PI);c.fillStyle='#b34118';c.fill();
+}
+function paint(){
+  const f=frames[index], t=f[1];let done=0;
+  $('scrub').value=index;$('scrub').setAttribute('aria-valuetext',seconds(f[0]));
+  $('time').textContent=seconds(f[0]);$('gap').textContent=gap(f);
+  $('pair').textContent=[f[3],f[4]].map(i=>run.robots[i].name).join(' – ');
+  $('ticks').textContent='Step '+t+' / '+run.planned;
+  run.robots.forEach((r,i)=>{
+    const card=cards[i],next=r.visits.find(v=>v.end_tick>t);
+    const state=t>=r.finish?'Home':next&&next.arrival_tick<=t?'Service '+next.task_id:
+      r.cells[t].join()===r.cells[t+1].join()?'Planned wait':next?'To job '+next.task_id:'Returning';
+    card.querySelector('strong').textContent=state;
+    card.querySelector('small').textContent='Home at '+seconds(frames[run.boundaries[r.finish]][0]);
+    r.visits.forEach((v,k)=>{
+      const b=card.querySelectorAll('button')[k];if(t>=v.end_tick)done++;
+      b.className=t>=v.end_tick?'done':t>=v.arrival_tick?'active':'';
+    });
+  });
+  $('count').textContent=done+' / '+Object.keys(run.tasks).length;
+  drawMap(f);drawGap();
+}
+function pause(){
+  playing=false;$('play').textContent=index===frames.length-1?'▶ Replay':'▶ Play';
+}
+function seek(i){index=i;clock=frames[i][0];pause();paint()}
+function selectRun(n){
+  run=runs[n];frames=run.frames;graph=null;
+  [...$('seeds').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+  $('scrub').max=frames.length-1;
+  $('end').textContent=$('finish').textContent=seconds(frames.at(-1)[0]);
+  $('duration').textContent='of '+$('end').textContent;
+  $('delta').textContent='+'+(frames.at(-1)[0]/run.ns-run.planned).toFixed(2)+' s vs '+run.planned+' s plan';
+  $('low').textContent='Min '+gap(frames[run.nearest])+' at '+seconds(frames[run.nearest][0]);
+  $('robots').replaceChildren();
+  cards=run.robots.map(r=>{
+    const card=document.createElement('div');card.className='robot';card.style.setProperty('--color',r.color);
+    card.innerHTML='<span class="tag"></span><div><strong></strong><small></small></div><div class="jobs"></div>';
+    card.firstChild.textContent=r.name;
+    r.visits.forEach(v=>{
+      const b=document.createElement('button');b.textContent=v.task_id;
+      b.title='Job '+v.task_id+' at '+seconds(frames[run.boundaries[v.arrival_tick]][0]);
+      b.onclick=()=>seek(run.boundaries[v.arrival_tick]);card.lastChild.append(b);
+    });
+    $('robots').append(card);return card;
+  });
+  seek(run.nearest);
+}
+function advance(now){
+  if(!playing)return;
+  clock+=(now-last)*1e6*Number($('speed').value);last=now;
+  const prev=index;
+  while(index+1<frames.length&&frames[index+1][0]<=clock)index++;
+  if(prev!==index)paint();
+  if(index===frames.length-1)pause();else requestAnimationFrame(advance);
+}
+$('play').onclick=()=>{
+  if(playing){pause();return}
+  if(index===frames.length-1)seek(0);
+  playing=true;last=performance.now();$('play').textContent='Ⅱ Pause';requestAnimationFrame(advance);
+};
+$('reset').onclick=()=>seek(0);
+$('minimum').onclick=()=>seek(run.nearest);
+$('scrub').oninput=e=>seek(Number(e.target.value));
+$('wave').onclick=e=>seek(Math.round(e.offsetX/$('wave').clientWidth*(frames.length-1)));
+window.addEventListener('resize',()=>{graph=null;paint()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+runs.forEach((r,i)=>{
+  const button=document.createElement('button');button.textContent='Seed '+r.seed;
+  button.onclick=()=>selectRun(i);$('seeds').append(button);
+});
+selectRun(0);
+</script>
+</html>
