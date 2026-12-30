@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 962" width="1280" height="962" font-family="Arial, sans-serif" role="img">
+<title>Replanning three conflicts without reassigning jobs</title>
+<desc>Old paths are dashed, new routes are colored. Red rings mark original conflicts. The table lists job arrival and return ticks after replanning.</desc>
+<rect x="0.00" y="0.00" width="1280.00" height="962.00" rx="0" fill="#f7fafb"/>
+<rect x="0.00" y="0.00" width="1280.00" height="119.00" rx="0" fill="#132f43"/>
+<text x="33.00" y="34.00" font-size="16" fill="#89e5ce" font-weight="700" text-anchor="start">THREE ROBOTS   /   FIXED JOB ORDER   /   GRID MODEL</text>
+<text x="32.00" y="87.00" font-size="41" fill="white" font-weight="700" text-anchor="start">When start delays fall short</text>
+<text x="736.00" y="34.00" font-size="16" fill="#89e5ce" font-weight="700" text-anchor="start">SPACING RULE</text>
+<text x="736.00" y="87.00" font-size="37" fill="white" font-weight="700" text-anchor="start">0.40 m</text>
+<text x="990.00" y="34.00" font-size="16" fill="#89e5ce" font-weight="700" text-anchor="start">SAME FLEET FINISH</text>
+<text x="990.00" y="87.00" font-size="32" fill="white" font-weight="700" text-anchor="start">3 / 3 layouts</text>
+<polyline points="34.00,153.00 73.00,153.00" stroke="#445e70" stroke-width="3" stroke-dasharray="6 4" stroke-linejoin="round" fill="none"/>
+<text x="84.00" y="159.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">Old route</text>
+<circle cx="219.00" cy="153.00" r="9" fill="none" stroke="#b63146" stroke-width="3"/>
+<text x="237.00" y="159.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">Old conflict</text>
+<polyline points="390.00,147.00 423.00,147.00" stroke="#007064" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<polyline points="390.00,153.00 423.00,153.00" stroke="#2754ac" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<polyline points="390.00,159.00 423.00,159.00" stroke="#a24313" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<text x="435.00" y="159.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">New routes</text>
+<rect x="585.00" y="145.00" width="16.00" height="16.00" rx="2" fill="#132f43"/>
+<text x="612.00" y="159.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">Home</text>
+<circle cx="732.00" cy="153.00" r="7" fill="white" stroke="#132f43" stroke-width="2"/>
+<text x="750.00" y="159.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">Service stop</text>
+<path d="M901.00 145.00l8 8 -8 8 -8 -8Z" fill="#efb339" stroke="#132f43" stroke-width="1.5"/>
+<text x="920.00" y="159.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">Wait</text>
+<text x="1246.00" y="159.00" font-size="17" fill="#445e70" font-weight="400" text-anchor="end">1 tick = 1 nominal second</text>
+<text x="34.00" y="201.00" font-size="24" fill="#132f43" font-weight="700" text-anchor="start">Seed 11</text>
+<text x="422.00" y="201.00" font-size="19" fill="#007064" font-weight="700" text-anchor="end">0.400 m minimum</text>
+<text x="34.00" y="230.00" font-size="18" fill="#b63146" font-weight="700" text-anchor="start">Old R2/R3   ·   0.00 m at 14 s</text>
+<rect x="34.00" y="245.00" width="388.00" height="375.88" rx="0" fill="#c7d7e0"/>
+<g transform="translate(34 245) scale(12.125)" shape-rendering="crispEdges">
+<path d="M12 4h9v1h-9ZM11 5h10v1h-10ZM11 6h11v1h-11ZM8 7h17v1h-17ZM8 8h1v1h-1ZM13 8h1v1h-1ZM18 8h2v1h-2ZM24 8h1v1h-1ZM7 9h2v1h-2ZM13 9h1v1h-1ZM19 9h1v1h-1ZM24 9h2v1h-2ZM7 10h2v1h-2ZM13 10h1v1h-1ZM19 10h1v1h-1ZM24 10h2v1h-2ZM6 11h3v1h-3ZM13 11h1v1h-1ZM18 11h2v1h-2ZM24 11h3v1h-3ZM5 12h22v1h-22ZM5 13h5v1h-5ZM12 13h3v1h-3ZM18 13h3v1h-3ZM23 13h4v1h-4ZM4 14h5v1h-5ZM13 14h1v1h-1ZM19 14h1v1h-1ZM24 14h3v1h-3ZM4 15h5v1h-5ZM13 15h1v1h-1ZM19 15h1v1h-1ZM24 15h3v1h-3ZM4 16h5v1h-5ZM13 16h1v1h-1ZM19 16h1v1h-1ZM24 16h3v1h-3ZM5 17h5v1h-5ZM12 17h3v1h-3ZM18 17h2v1h-2ZM23 17h4v1h-4ZM5 18h22v1h-22ZM6 19h3v1h-3ZM13 19h1v1h-1ZM18 19h2v1h-2ZM24 19h3v1h-3ZM7 20h2v1h-2ZM13 20h1v1h-1ZM19 20h1v1h-1ZM24 20h2v1h-2ZM7 21h2v1h-2ZM13 21h1v1h-1ZM19 21h1v1h-1ZM24 21h2v1h-2ZM8 22h1v1h-1ZM13 22h1v1h-1ZM18 22h2v1h-2ZM24 22h1v1h-1ZM8 23h17v1h-17ZM11 24h11v1h-11ZM11 25h10v1h-10ZM12 26h9v1h-9Z" fill="white"/></g>
+<polyline points="112.81,432.94 124.94,432.94 137.06,432.94 137.06,420.81 137.06,408.69 149.19,408.69 149.19,396.56 161.31,396.56 173.44,396.56 185.56,396.56 197.69,396.56 197.69,408.69 197.69,420.81 197.69,432.94 197.69,445.06 197.69,457.19 185.56,457.19 185.56,469.31 173.44,469.31 161.31,469.31 149.19,469.31 137.06,469.31 124.94,469.31 112.81,469.31 112.81,457.19 112.81,445.06 112.81,432.94" stroke="#445e70" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" fill="none"/>
+<polyline points="355.31,432.94 355.31,445.06 355.31,457.19 355.31,469.31 355.31,481.44 343.19,481.44 343.19,493.56 343.19,505.69 331.06,505.69 331.06,517.81 331.06,529.94 318.94,529.94 306.81,529.94 294.69,529.94 294.69,542.06 282.56,542.06 270.44,542.06 258.31,542.06 246.19,542.06 234.06,542.06 221.94,542.06 209.81,542.06 197.69,542.06 209.81,542.06 221.94,542.06 234.06,542.06 246.19,542.06 258.31,542.06 270.44,542.06 282.56,542.06 294.69,542.06 294.69,529.94 306.81,529.94 318.94,529.94 331.06,529.94 331.06,517.81 331.06,505.69 343.19,505.69 343.19,493.56 343.19,481.44 355.31,481.44 355.31,469.31 355.31,457.19 355.31,445.06 355.31,432.94" stroke="#445e70" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" fill="none"/>
+<polyline points="234.06,554.19 246.19,554.19 258.31,554.19 270.44,554.19 282.56,554.19 282.56,542.06 294.69,542.06 294.69,529.94 306.81,529.94 318.94,529.94 331.06,529.94 331.06,517.81 331.06,505.69 343.19,505.69 343.19,493.56 343.19,481.44 355.31,481.44 355.31,469.31 355.31,457.19 355.31,445.06 355.31,432.94 355.31,420.81 355.31,432.94 355.31,445.06 355.31,457.19 355.31,469.31 355.31,481.44 343.19,481.44 343.19,493.56 343.19,505.69 331.06,505.69 331.06,517.81 331.06,529.94 318.94,529.94 306.81,529.94 294.69,529.94 294.69,542.06 282.56,542.06 282.56,554.19 270.44,554.19 258.31,554.19 246.19,554.19 234.06,554.19" stroke="#445e70" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" fill="none"/>
+<polyline points="112.81,432.94 112.81,420.81 112.81,408.69 112.81,396.56 124.94,396.56 137.06,396.56 149.19,396.56 161.31,396.56 173.44,396.56 185.56,396.56 197.69,396.56 197.69,408.69 197.69,420.81 197.69,432.94 197.69,445.06 197.69,457.19 185.56,457.19 185.56,469.31 173.44,469.31 161.31,469.31 149.19,469.31 137.06,469.31 124.94,469.31 112.81,469.31 112.81,457.19 112.81,445.06 112.81,432.94" stroke="#007064" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<polyline points="355.31,432.94 355.31,445.06 355.31,457.19 355.31,469.31 343.19,469.31 331.06,469.31 318.94,469.31 306.81,469.31 294.69,469.31 282.56,469.31 270.44,469.31 270.44,481.44 270.44,493.56 270.44,505.69 270.44,517.81 270.44,529.94 270.44,542.06 258.31,542.06 246.19,542.06 234.06,542.06 221.94,542.06 209.81,542.06 197.69,542.06 197.69,529.94 197.69,517.81 197.69,505.69 197.69,493.56 197.69,481.44 197.69,469.31 209.81,469.31 221.94,469.31 234.06,469.31 246.19,469.31 258.31,469.31 270.44,469.31 282.56,469.31 294.69,469.31 306.81,469.31 318.94,469.31 331.06,469.31 343.19,469.31 355.31,469.31 355.31,457.19 355.31,445.06 355.31,432.94" stroke="#2754ac" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<polyline points="234.06,554.19 246.19,554.19 258.31,554.19 270.44,554.19 282.56,554.19 282.56,542.06 294.69,542.06 294.69,529.94 306.81,529.94 318.94,529.94 331.06,529.94 331.06,517.81 331.06,505.69 331.06,493.56 331.06,481.44 331.06,469.31 331.06,457.19 331.06,445.06 331.06,432.94 331.06,420.81 343.19,420.81 355.31,420.81 343.19,420.81 331.06,420.81 331.06,432.94 331.06,445.06 331.06,457.19 331.06,469.31 331.06,481.44 331.06,493.56 331.06,505.69 331.06,517.81 331.06,529.94 318.94,529.94 306.81,529.94 294.69,529.94 282.56,529.94 270.44,529.94 258.31,529.94 246.19,529.94 234.06,529.94 234.06,542.06 234.06,554.19" stroke="#a24313" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<rect x="107.81" y="427.94" width="10.00" height="10.00" rx="1" fill="#007064"/>
+<circle cx="197.69" cy="420.81" r="6" fill="white" stroke="#007064" stroke-width="2"/>
+<text x="197.69" y="424.31" font-size="10" fill="#007064" font-weight="700" text-anchor="middle">A</text>
+<circle cx="185.56" cy="457.19" r="6" fill="white" stroke="#007064" stroke-width="2"/>
+<text x="185.56" y="460.69" font-size="10" fill="#007064" font-weight="700" text-anchor="middle">C</text>
+<rect x="350.31" y="427.94" width="10.00" height="10.00" rx="1" fill="#2754ac"/>
+<circle cx="221.94" cy="542.06" r="6" fill="white" stroke="#2754ac" stroke-width="2"/>
+<text x="221.94" y="545.56" font-size="10" fill="#2754ac" font-weight="700" text-anchor="middle">B</text>
+<circle cx="197.69" cy="542.06" r="6" fill="white" stroke="#2754ac" stroke-width="2"/>
+<text x="197.69" y="545.56" font-size="10" fill="#2754ac" font-weight="700" text-anchor="middle">D</text>
+<rect x="229.06" y="549.19" width="10.00" height="10.00" rx="1" fill="#a24313"/>
+<circle cx="282.56" cy="554.19" r="6" fill="white" stroke="#a24313" stroke-width="2"/>
+<text x="282.56" y="557.69" font-size="10" fill="#a24313" font-weight="700" text-anchor="middle">E</text>
+<circle cx="331.06" cy="517.81" r="6" fill="white" stroke="#a24313" stroke-width="2"/>
+<text x="331.06" y="521.31" font-size="10" fill="#a24313" font-weight="700" text-anchor="middle">F</text>
+<circle cx="355.31" cy="420.81" r="6" fill="white" stroke="#a24313" stroke-width="2"/>
+<text x="355.31" y="424.31" font-size="10" fill="#a24313" font-weight="700" text-anchor="middle">G</text>
+<circle cx="294.69" cy="542.06" r="11.0" fill="none" stroke="#b63146" stroke-width="3"/>
+<text x="34.00" y="654.00" font-size="14" fill="#445e70" font-weight="700" text-anchor="start">ROBOT</text>
+<text x="110.00" y="654.00" font-size="14" fill="#445e70" font-weight="700" text-anchor="start">TASK ARRIVALS</text>
+<text x="422.00" y="654.00" font-size="14" fill="#445e70" font-weight="700" text-anchor="end">RETURN</text>
+<rect x="34.00" y="668.00" width="46.00" height="27.00" rx="4" fill="#007064"/>
+<text x="57.00" y="688.00" font-size="17" fill="white" font-weight="700" text-anchor="middle">R1</text>
+<text x="110.00" y="689.00" font-size="17" fill="#007064" font-weight="700" text-anchor="start">A</text>
+<text x="128.00" y="689.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">12</text>
+<text x="171.00" y="689.00" font-size="17" fill="#007064" font-weight="700" text-anchor="start">C</text>
+<text x="189.00" y="689.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">30</text>
+<text x="422.00" y="689.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">50</text>
+<rect x="34.00" y="704.00" width="46.00" height="27.00" rx="4" fill="#2754ac"/>
+<text x="57.00" y="724.00" font-size="17" fill="white" font-weight="700" text-anchor="middle">R2</text>
+<text x="110.00" y="725.00" font-size="17" fill="#2754ac" font-weight="700" text-anchor="start">B</text>
+<text x="128.00" y="725.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">20</text>
+<text x="171.00" y="725.00" font-size="17" fill="#2754ac" font-weight="700" text-anchor="start">D</text>
+<text x="189.00" y="725.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">30</text>
+<text x="422.00" y="725.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">66</text>
+<rect x="34.00" y="740.00" width="46.00" height="27.00" rx="4" fill="#a24313"/>
+<text x="57.00" y="760.00" font-size="17" fill="white" font-weight="700" text-anchor="middle">R3</text>
+<text x="110.00" y="761.00" font-size="17" fill="#a24313" font-weight="700" text-anchor="start">E</text>
+<text x="128.00" y="761.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">4</text>
+<text x="171.00" y="761.00" font-size="17" fill="#a24313" font-weight="700" text-anchor="start">F</text>
+<text x="189.00" y="761.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">19</text>
+<text x="232.00" y="761.00" font-size="17" fill="#a24313" font-weight="700" text-anchor="start">G</text>
+<text x="250.00" y="761.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">37</text>
+<text x="422.00" y="761.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">66</text>
+<rect x="34.00" y="778.00" width="388.00" height="1.00" rx="0" fill="#bdced7"/>
+<text x="34.00" y="810.00" font-size="18" fill="#445e70" font-weight="400" text-anchor="start">Fleet finish</text>
+<text x="422.00" y="810.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">66 → 66 ticks</text>
+<text x="34.00" y="844.00" font-size="18" fill="#445e70" font-weight="400" text-anchor="start">Travel</text>
+<text x="422.00" y="844.00" font-size="18" fill="#132f43" font-weight="700" text-anchor="end">22.4 → 22.4 m</text>
+<text x="34.00" y="878.00" font-size="18" fill="#445e70" font-weight="400" text-anchor="start">Extra wait</text>
+<text x="422.00" y="878.00" font-size="18" fill="#132f43" font-weight="700" text-anchor="end">None</text>
+<text x="446.00" y="201.00" font-size="24" fill="#132f43" font-weight="700" text-anchor="start">Seed 63</text>
+<text x="834.00" y="201.00" font-size="19" fill="#007064" font-weight="700" text-anchor="end">0.447 m minimum</text>
+<text x="446.00" y="230.00" font-size="18" fill="#b63146" font-weight="700" text-anchor="start">Old R2/R3   ·   0.20 m at 18.5 s</text>
+<rect x="446.00" y="245.00" width="388.00" height="375.88" rx="0" fill="#c7d7e0"/>
+<g transform="translate(446 245) scale(12.125)" shape-rendering="crispEdges">
+<path d="M12 4h9v1h-9ZM11 5h10v1h-10ZM11 6h11v1h-11ZM8 7h17v1h-17ZM8 8h1v1h-1ZM13 8h1v1h-1ZM18 8h2v1h-2ZM24 8h1v1h-1ZM7 9h2v1h-2ZM13 9h1v1h-1ZM19 9h1v1h-1ZM24 9h2v1h-2ZM7 10h2v1h-2ZM13 10h1v1h-1ZM19 10h1v1h-1ZM24 10h2v1h-2ZM6 11h3v1h-3ZM13 11h1v1h-1ZM18 11h2v1h-2ZM24 11h3v1h-3ZM5 12h22v1h-22ZM5 13h5v1h-5ZM12 13h3v1h-3ZM18 13h3v1h-3ZM23 13h4v1h-4ZM4 14h5v1h-5ZM13 14h1v1h-1ZM19 14h1v1h-1ZM24 14h3v1h-3ZM4 15h5v1h-5ZM13 15h1v1h-1ZM19 15h1v1h-1ZM24 15h3v1h-3ZM4 16h5v1h-5ZM13 16h1v1h-1ZM19 16h1v1h-1ZM24 16h3v1h-3ZM5 17h5v1h-5ZM12 17h3v1h-3ZM18 17h2v1h-2ZM23 17h4v1h-4ZM5 18h22v1h-22ZM6 19h3v1h-3ZM13 19h1v1h-1ZM18 19h2v1h-2ZM24 19h3v1h-3ZM7 20h2v1h-2ZM13 20h1v1h-1ZM19 20h1v1h-1ZM24 20h2v1h-2ZM7 21h2v1h-2ZM13 21h1v1h-1ZM19 21h1v1h-1ZM24 21h2v1h-2ZM8 22h1v1h-1ZM13 22h1v1h-1ZM18 22h2v1h-2ZM24 22h1v1h-1ZM8 23h17v1h-17ZM11 24h11v1h-11ZM11 25h10v1h-10ZM12 26h9v1h-9Z" fill="white"/></g>
+<polyline points="524.81,432.94 524.81,420.81 524.81,408.69 524.81,396.56 524.81,384.44 536.94,384.44 536.94,396.56 536.94,408.69 536.94,420.81 549.06,420.81 549.06,432.94 536.94,432.94 524.81,432.94" stroke="#445e70" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" fill="none"/>
+<polyline points="767.31,432.94 767.31,445.06 767.31,457.19 767.31,469.31 767.31,481.44 755.19,481.44 755.19,493.56 755.19,505.69 743.06,505.69 743.06,517.81 743.06,529.94 730.94,529.94 718.81,529.94 706.69,529.94 706.69,542.06 694.56,542.06 694.56,554.19 682.44,554.19 670.31,554.19 658.19,554.19 646.06,554.19 633.94,554.19 646.06,554.19 658.19,554.19 670.31,554.19 682.44,554.19 694.56,554.19 694.56,542.06 706.69,542.06 706.69,529.94 718.81,529.94 730.94,529.94 743.06,529.94 743.06,517.81 743.06,505.69 755.19,505.69 755.19,493.56 755.19,481.44 767.31,481.44 767.31,469.31 767.31,457.19 767.31,445.06 767.31,432.94" stroke="#445e70" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" fill="none"/>
+<polyline points="646.06,554.19 646.06,566.31 633.94,566.31 621.81,566.31 609.69,566.31 621.81,566.31 633.94,566.31 646.06,566.31 658.19,566.31 670.31,566.31 682.44,566.31 682.44,554.19 682.44,542.06 682.44,529.94 682.44,517.81 682.44,505.69 682.44,493.56 682.44,481.44 682.44,469.31 694.56,469.31 706.69,469.31 694.56,469.31 682.44,469.31 682.44,481.44 682.44,493.56 682.44,505.69 682.44,517.81 682.44,529.94 682.44,542.06 682.44,554.19 670.31,554.19 658.19,554.19 646.06,554.19" stroke="#445e70" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" fill="none"/>
+<polyline points="524.81,432.94 524.81,420.81 524.81,408.69 524.81,396.56 524.81,384.44 536.94,384.44 536.94,396.56 536.94,408.69 536.94,420.81 536.94,432.94 549.06,432.94 536.94,432.94 524.81,432.94" stroke="#007064" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<polyline points="767.31,432.94 755.19,432.94 743.06,432.94 743.06,445.06 743.06,457.19 743.06,469.31 743.06,481.44 743.06,493.56 743.06,505.69 743.06,517.81 743.06,529.94 730.94,529.94 718.81,529.94 706.69,529.94 694.56,529.94 682.44,529.94 670.31,529.94 658.19,529.94 646.06,529.94 633.94,529.94 633.94,542.06 633.94,554.19 633.94,542.06 633.94,529.94 646.06,529.94 658.19,529.94 670.31,529.94 682.44,529.94 694.56,529.94 706.69,529.94 718.81,529.94 730.94,529.94 743.06,529.94 743.06,517.81 743.06,505.69 743.06,493.56 743.06,481.44 743.06,469.31 743.06,457.19 743.06,445.06 743.06,432.94 755.19,432.94 767.31,432.94" stroke="#2754ac" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<polyline points="646.06,554.19 633.94,554.19 621.81,554.19 609.69,554.19 609.69,566.31 609.69,554.19 609.69,542.06 609.69,529.94 609.69,517.81 609.69,505.69 609.69,493.56 609.69,481.44 609.69,469.31 621.81,469.31 633.94,469.31 646.06,469.31 658.19,469.31 670.31,469.31 682.44,469.31 694.56,469.31 706.69,469.31 694.56,469.31 682.44,469.31 682.44,481.44 682.44,493.56 682.44,505.69 682.44,517.81 682.44,529.94 682.44,542.06 682.44,554.19 670.31,554.19 658.19,554.19 646.06,554.19" stroke="#a24313" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<rect x="519.81" y="427.94" width="10.00" height="10.00" rx="1" fill="#007064"/>
+<circle cx="524.81" cy="384.44" r="6" fill="white" stroke="#007064" stroke-width="2"/>
+<text x="524.81" y="387.94" font-size="10" fill="#007064" font-weight="700" text-anchor="middle">E</text>
+<circle cx="536.94" cy="396.56" r="6" fill="white" stroke="#007064" stroke-width="2"/>
+<text x="536.94" y="400.06" font-size="10" fill="#007064" font-weight="700" text-anchor="middle">B</text>
+<circle cx="536.94" cy="420.81" r="6" fill="white" stroke="#007064" stroke-width="2"/>
+<text x="536.94" y="424.31" font-size="10" fill="#007064" font-weight="700" text-anchor="middle">A</text>
+<circle cx="549.06" cy="432.94" r="6" fill="white" stroke="#007064" stroke-width="2"/>
+<text x="549.06" y="436.44" font-size="10" fill="#007064" font-weight="700" text-anchor="middle">F</text>
+<rect x="762.31" y="427.94" width="10.00" height="10.00" rx="1" fill="#2754ac"/>
+<circle cx="633.94" cy="554.19" r="6" fill="white" stroke="#2754ac" stroke-width="2"/>
+<text x="633.94" y="557.69" font-size="10" fill="#2754ac" font-weight="700" text-anchor="middle">D</text>
+<rect x="641.06" y="549.19" width="10.00" height="10.00" rx="1" fill="#a24313"/>
+<circle cx="609.69" cy="566.31" r="6" fill="white" stroke="#a24313" stroke-width="2"/>
+<text x="609.69" y="569.81" font-size="10" fill="#a24313" font-weight="700" text-anchor="middle">C</text>
+<circle cx="706.69" cy="469.31" r="6" fill="white" stroke="#a24313" stroke-width="2"/>
+<text x="706.69" y="472.81" font-size="10" fill="#a24313" font-weight="700" text-anchor="middle">G</text>
+<circle cx="664.25" cy="560.25" r="17.0625" fill="none" stroke="#b63146" stroke-width="3"/>
+<text x="446.00" y="654.00" font-size="14" fill="#445e70" font-weight="700" text-anchor="start">ROBOT</text>
+<text x="522.00" y="654.00" font-size="14" fill="#445e70" font-weight="700" text-anchor="start">TASK ARRIVALS</text>
+<text x="834.00" y="654.00" font-size="14" fill="#445e70" font-weight="700" text-anchor="end">RETURN</text>
+<rect x="446.00" y="668.00" width="46.00" height="27.00" rx="4" fill="#007064"/>
+<text x="469.00" y="688.00" font-size="17" fill="white" font-weight="700" text-anchor="middle">R1</text>
+<text x="522.00" y="689.00" font-size="17" fill="#007064" font-weight="700" text-anchor="start">E</text>
+<text x="540.00" y="689.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">4</text>
+<text x="583.00" y="689.00" font-size="17" fill="#007064" font-weight="700" text-anchor="start">B</text>
+<text x="601.00" y="689.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">14</text>
+<text x="644.00" y="689.00" font-size="17" fill="#007064" font-weight="700" text-anchor="start">A</text>
+<text x="662.00" y="689.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">24</text>
+<text x="705.00" y="689.00" font-size="17" fill="#007064" font-weight="700" text-anchor="start">F</text>
+<text x="723.00" y="689.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">40</text>
+<text x="834.00" y="689.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">50</text>
+<rect x="446.00" y="704.00" width="46.00" height="27.00" rx="4" fill="#2754ac"/>
+<text x="469.00" y="724.00" font-size="17" fill="white" font-weight="700" text-anchor="middle">R2</text>
+<text x="522.00" y="725.00" font-size="17" fill="#2754ac" font-weight="700" text-anchor="start">D</text>
+<text x="540.00" y="725.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">21</text>
+<text x="834.00" y="725.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">56</text>
+<rect x="446.00" y="740.00" width="46.00" height="27.00" rx="4" fill="#a24313"/>
+<text x="469.00" y="760.00" font-size="17" fill="white" font-weight="700" text-anchor="middle">R3</text>
+<text x="522.00" y="761.00" font-size="17" fill="#a24313" font-weight="700" text-anchor="start">C</text>
+<text x="540.00" y="761.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">4</text>
+<text x="583.00" y="761.00" font-size="17" fill="#a24313" font-weight="700" text-anchor="start">G</text>
+<text x="601.00" y="761.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">30</text>
+<text x="834.00" y="761.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">50</text>
+<rect x="446.00" y="778.00" width="388.00" height="1.00" rx="0" fill="#bdced7"/>
+<text x="446.00" y="810.00" font-size="18" fill="#445e70" font-weight="400" text-anchor="start">Fleet finish</text>
+<text x="834.00" y="810.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">56 → 56 ticks</text>
+<text x="446.00" y="844.00" font-size="18" fill="#445e70" font-weight="400" text-anchor="start">Travel</text>
+<text x="834.00" y="844.00" font-size="18" fill="#132f43" font-weight="700" text-anchor="end">17.2 → 17.2 m</text>
+<text x="446.00" y="878.00" font-size="18" fill="#445e70" font-weight="400" text-anchor="start">Extra wait</text>
+<text x="834.00" y="878.00" font-size="18" fill="#132f43" font-weight="700" text-anchor="end">None</text>
+<text x="858.00" y="201.00" font-size="24" fill="#132f43" font-weight="700" text-anchor="start">Seed 83</text>
+<text x="1246.00" y="201.00" font-size="19" fill="#007064" font-weight="700" text-anchor="end">0.400 m minimum</text>
+<text x="858.00" y="230.00" font-size="18" fill="#b63146" font-weight="700" text-anchor="start">Old R1/R2   ·   0.00 m at 41 s</text>
+<rect x="858.00" y="245.00" width="388.00" height="375.88" rx="0" fill="#c7d7e0"/>
+<g transform="translate(858 245) scale(12.125)" shape-rendering="crispEdges">
+<path d="M12 4h9v1h-9ZM11 5h10v1h-10ZM11 6h11v1h-11ZM8 7h17v1h-17ZM8 8h1v1h-1ZM13 8h1v1h-1ZM18 8h2v1h-2ZM24 8h1v1h-1ZM7 9h2v1h-2ZM13 9h1v1h-1ZM19 9h1v1h-1ZM24 9h2v1h-2ZM7 10h2v1h-2ZM13 10h1v1h-1ZM19 10h1v1h-1ZM24 10h2v1h-2ZM6 11h3v1h-3ZM13 11h1v1h-1ZM18 11h2v1h-2ZM24 11h3v1h-3ZM5 12h22v1h-22ZM5 13h5v1h-5ZM12 13h3v1h-3ZM18 13h3v1h-3ZM23 13h4v1h-4ZM4 14h5v1h-5ZM13 14h1v1h-1ZM19 14h1v1h-1ZM24 14h3v1h-3ZM4 15h5v1h-5ZM13 15h1v1h-1ZM19 15h1v1h-1ZM24 15h3v1h-3ZM4 16h5v1h-5ZM13 16h1v1h-1ZM19 16h1v1h-1ZM24 16h3v1h-3ZM5 17h5v1h-5ZM12 17h3v1h-3ZM18 17h2v1h-2ZM23 17h4v1h-4ZM5 18h22v1h-22ZM6 19h3v1h-3ZM13 19h1v1h-1ZM18 19h2v1h-2ZM24 19h3v1h-3ZM7 20h2v1h-2ZM13 20h1v1h-1ZM19 20h1v1h-1ZM24 20h2v1h-2ZM7 21h2v1h-2ZM13 21h1v1h-1ZM19 21h1v1h-1ZM24 21h2v1h-2ZM8 22h1v1h-1ZM13 22h1v1h-1ZM18 22h2v1h-2ZM24 22h1v1h-1ZM8 23h17v1h-17ZM11 24h11v1h-11ZM11 25h10v1h-10ZM12 26h9v1h-9Z" fill="white"/></g>
+<polyline points="936.81,432.94 948.94,432.94 961.06,432.94 961.06,445.06 961.06,457.19 973.19,457.19 973.19,469.31 985.31,469.31 997.44,469.31 1009.56,469.31 1021.69,469.31 1033.81,469.31 1045.94,469.31 1058.06,469.31 1070.19,469.31 1082.31,469.31 1094.44,469.31 1106.56,469.31 1118.69,469.31 1130.81,469.31 1142.94,469.31 1155.06,469.31 1167.19,469.31 1167.19,457.19 1167.19,445.06 1167.19,432.94 1155.06,432.94 1155.06,420.81 1155.06,408.69 1142.94,408.69 1142.94,396.56 1130.81,396.56 1118.69,396.56 1106.56,396.56 1094.44,396.56 1082.31,396.56 1070.19,396.56 1058.06,396.56 1045.94,396.56 1033.81,396.56 1021.69,396.56 1009.56,396.56 997.44,396.56 985.31,396.56 973.19,396.56 973.19,408.69 961.06,408.69 948.94,408.69 936.81,408.69 936.81,420.81 936.81,432.94" stroke="#445e70" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" fill="none"/>
+<polyline points="1179.31,432.94 1179.31,445.06 1179.31,457.19 1179.31,469.31 1179.31,481.44 1167.19,481.44 1167.19,493.56 1167.19,505.69 1155.06,505.69 1155.06,517.81 1155.06,529.94 1155.06,517.81 1155.06,505.69 1155.06,493.56 1155.06,481.44 1155.06,469.31 1155.06,457.19 1155.06,445.06 1155.06,432.94 1155.06,420.81 1167.19,420.81 1179.31,420.81 1179.31,432.94" stroke="#445e70" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" fill="none"/>
+<polyline points="1058.06,554.19 1045.94,554.19 1033.81,554.19 1021.69,554.19 1021.69,542.06 1021.69,529.94 1021.69,517.81 1021.69,505.69 1021.69,493.56 1021.69,481.44 1021.69,469.31 1021.69,457.19 1021.69,445.06 1021.69,432.94 1021.69,420.81 1021.69,408.69 1021.69,396.56 1021.69,384.44 1021.69,372.31 1021.69,360.19 1021.69,348.06 1021.69,335.94 1033.81,335.94 1033.81,323.81 1033.81,335.94 1021.69,335.94 1009.56,335.94 997.44,335.94 985.31,335.94 997.44,335.94 1009.56,335.94 1021.69,335.94 1021.69,348.06 1021.69,360.19 1021.69,372.31 1021.69,384.44 1021.69,396.56 1021.69,408.69 1021.69,420.81 1021.69,432.94 1021.69,445.06 1021.69,457.19 1021.69,469.31 1021.69,481.44 1021.69,493.56 1021.69,505.69 1021.69,517.81 1021.69,529.94 1033.81,529.94 1045.94,529.94 1058.06,529.94 1058.06,542.06 1058.06,554.19" stroke="#445e70" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" fill="none"/>
+<polyline points="936.81,432.94 936.81,445.06 936.81,457.19 936.81,469.31 948.94,469.31 961.06,469.31 973.19,469.31 985.31,469.31 997.44,469.31 1009.56,469.31 1021.69,469.31 1033.81,469.31 1045.94,469.31 1058.06,469.31 1070.19,469.31 1082.31,469.31 1094.44,469.31 1106.56,469.31 1118.69,469.31 1130.81,469.31 1142.94,469.31 1155.06,469.31 1167.19,469.31 1167.19,457.19 1167.19,445.06 1167.19,432.94 1167.19,420.81 1167.19,408.69 1167.19,396.56 1155.06,396.56 1142.94,396.56 1130.81,396.56 1118.69,396.56 1106.56,396.56 1094.44,396.56 1082.31,396.56 1070.19,396.56 1058.06,396.56 1045.94,396.56 1033.81,396.56 1021.69,396.56 1009.56,396.56 997.44,396.56 985.31,396.56 973.19,396.56 961.06,396.56 948.94,396.56 936.81,396.56 936.81,408.69 936.81,420.81 936.81,432.94" stroke="#007064" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<polyline points="1179.31,432.94 1167.19,432.94 1155.06,432.94 1155.06,445.06 1155.06,457.19 1155.06,469.31 1155.06,481.44 1155.06,493.56 1155.06,505.69 1155.06,517.81 1155.06,529.94 1155.06,517.81 1155.06,505.69 1155.06,493.56 1155.06,481.44 1155.06,469.31 1155.06,457.19 1155.06,445.06 1155.06,432.94 1155.06,420.81 1167.19,420.81 1179.31,420.81 1179.31,432.94" stroke="#2754ac" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<polyline points="1058.06,554.19 1045.94,554.19 1033.81,554.19 1021.69,554.19 1021.69,542.06 1021.69,529.94 1021.69,517.81 1021.69,505.69 1021.69,493.56 1021.69,481.44 1021.69,469.31 1021.69,457.19 1021.69,445.06 1021.69,432.94 1021.69,420.81 1021.69,408.69 1021.69,396.56 1021.69,384.44 1021.69,372.31 1021.69,360.19 1021.69,348.06 1021.69,335.94 1021.69,323.81 1033.81,323.81 1033.81,335.94 1021.69,335.94 1009.56,335.94 997.44,335.94 985.31,335.94 997.44,335.94 1009.56,335.94 1021.69,335.94 1021.69,348.06 1021.69,360.19 1021.69,372.31 1021.69,384.44 1021.69,396.56 1021.69,408.69 1021.69,420.81 1021.69,432.94 1021.69,445.06 1021.69,457.19 1021.69,469.31 1021.69,481.44 1021.69,493.56 1021.69,505.69 1021.69,517.81 1021.69,529.94 1021.69,542.06 1021.69,554.19 1033.81,554.19 1045.94,554.19 1058.06,554.19" stroke="#a24313" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<rect x="931.81" y="427.94" width="10.00" height="10.00" rx="1" fill="#007064"/>
+<circle cx="1167.19" cy="432.94" r="6" fill="white" stroke="#007064" stroke-width="2"/>
+<text x="1167.19" y="436.44" font-size="10" fill="#007064" font-weight="700" text-anchor="middle">A</text>
+<circle cx="936.81" cy="408.69" r="6" fill="white" stroke="#007064" stroke-width="2"/>
+<text x="936.81" y="412.19" font-size="10" fill="#007064" font-weight="700" text-anchor="middle">G</text>
+<rect x="1174.31" y="427.94" width="10.00" height="10.00" rx="1" fill="#2754ac"/>
+<circle cx="1155.06" cy="529.94" r="6" fill="white" stroke="#2754ac" stroke-width="2"/>
+<text x="1155.06" y="533.44" font-size="10" fill="#2754ac" font-weight="700" text-anchor="middle">B</text>
+<circle cx="1155.06" cy="420.81" r="6" fill="white" stroke="#2754ac" stroke-width="2"/>
+<text x="1155.06" y="424.31" font-size="10" fill="#2754ac" font-weight="700" text-anchor="middle">D</text>
+<path d="M1155.06 485.56l8 8 -8 8 -8 -8Z" fill="#efb339" stroke="#132f43" stroke-width="1.5"/>
+<path d="M1155.06 449.19l8 8 -8 8 -8 -8Z" fill="#efb339" stroke="#132f43" stroke-width="1.5"/>
+<rect x="1053.06" y="549.19" width="10.00" height="10.00" rx="1" fill="#a24313"/>
+<circle cx="1021.69" cy="542.06" r="6" fill="white" stroke="#a24313" stroke-width="2"/>
+<text x="1021.69" y="545.56" font-size="10" fill="#a24313" font-weight="700" text-anchor="middle">C</text>
+<circle cx="1033.81" cy="323.81" r="6" fill="white" stroke="#a24313" stroke-width="2"/>
+<text x="1033.81" y="327.31" font-size="10" fill="#a24313" font-weight="700" text-anchor="middle">E</text>
+<circle cx="985.31" cy="335.94" r="6" fill="white" stroke="#a24313" stroke-width="2"/>
+<text x="985.31" y="339.44" font-size="10" fill="#a24313" font-weight="700" text-anchor="middle">F</text>
+<circle cx="1155.06" cy="420.81" r="11.0" fill="none" stroke="#b63146" stroke-width="3"/>
+<text x="858.00" y="654.00" font-size="14" fill="#445e70" font-weight="700" text-anchor="start">ROBOT</text>
+<text x="934.00" y="654.00" font-size="14" fill="#445e70" font-weight="700" text-anchor="start">TASK ARRIVALS</text>
+<text x="1246.00" y="654.00" font-size="14" fill="#445e70" font-weight="700" text-anchor="end">RETURN</text>
+<rect x="858.00" y="668.00" width="46.00" height="27.00" rx="4" fill="#007064"/>
+<text x="881.00" y="688.00" font-size="17" fill="white" font-weight="700" text-anchor="middle">R1</text>
+<text x="934.00" y="689.00" font-size="17" fill="#007064" font-weight="700" text-anchor="start">A</text>
+<text x="952.00" y="689.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">25</text>
+<text x="995.00" y="689.00" font-size="17" fill="#007064" font-weight="700" text-anchor="start">G</text>
+<text x="1013.00" y="689.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">62</text>
+<text x="1246.00" y="689.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">72</text>
+<rect x="858.00" y="704.00" width="46.00" height="27.00" rx="4" fill="#2754ac"/>
+<text x="881.00" y="724.00" font-size="17" fill="white" font-weight="700" text-anchor="middle">R2</text>
+<text x="934.00" y="725.00" font-size="17" fill="#2754ac" font-weight="700" text-anchor="start">B</text>
+<text x="952.00" y="725.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">10</text>
+<rect x="989.00" y="704.00" width="103.00" height="27.00" rx="4" fill="#fbe4b0"/>
+<text x="995.00" y="725.00" font-size="17" fill="#2754ac" font-weight="700" text-anchor="start">D</text>
+<text x="1013.00" y="725.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">27 → 43</text>
+<text x="1246.00" y="725.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">60</text>
+<rect x="858.00" y="740.00" width="46.00" height="27.00" rx="4" fill="#a24313"/>
+<text x="881.00" y="760.00" font-size="17" fill="white" font-weight="700" text-anchor="middle">R3</text>
+<text x="934.00" y="761.00" font-size="17" fill="#a24313" font-weight="700" text-anchor="start">C</text>
+<text x="952.00" y="761.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">4</text>
+<text x="995.00" y="761.00" font-size="17" fill="#a24313" font-weight="700" text-anchor="start">E</text>
+<text x="1013.00" y="761.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">33</text>
+<text x="1056.00" y="761.00" font-size="17" fill="#a24313" font-weight="700" text-anchor="start">F</text>
+<text x="1074.00" y="761.00" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">46</text>
+<text x="1246.00" y="761.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">78</text>
+<rect x="858.00" y="778.00" width="388.00" height="1.00" rx="0" fill="#bdced7"/>
+<text x="858.00" y="810.00" font-size="18" fill="#445e70" font-weight="400" text-anchor="start">Fleet finish</text>
+<text x="1246.00" y="810.00" font-size="19" fill="#132f43" font-weight="700" text-anchor="end">78 → 78 ticks</text>
+<text x="858.00" y="844.00" font-size="18" fill="#445e70" font-weight="400" text-anchor="start">Travel</text>
+<text x="1246.00" y="844.00" font-size="18" fill="#132f43" font-weight="700" text-anchor="end">24.8 → 24.8 m</text>
+<text x="858.00" y="878.00" font-size="18" fill="#445e70" font-weight="400" text-anchor="start">Extra wait</text>
+<text x="1246.00" y="878.00" font-size="18" fill="#132f43" font-weight="700" text-anchor="end">R2   ·   2 + 14 = 16 ticks</text>
+<rect x="34.00" y="901.00" width="1212.00" height="1.00" rx="0" fill="#bdced7"/>
+<text x="34.00" y="938.00" font-size="18" fill="#445e70" font-weight="400" text-anchor="start">Old distances use simultaneous starts. New minima cover both complete moves within each tick, including stops.</text>
+</svg>
