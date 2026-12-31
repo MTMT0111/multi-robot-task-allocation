@@ -2,7 +2,28 @@
 
 [English](README.md) · [![Replay checks](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml/badge.svg)](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml) · [100 组明细](docs/sweep.csv)
 
-**三台车只在路径有冲突时互相等待，能节省多少时间？** 在三组无法靠错峰出发解决的布局中，保持分工、顺序和重规划后的路线一致。把每走一格都等齐三台车改成只在冲突路段等待，每组提前 **14.10 至 19.58 秒**完工，没有任务比原来更晚开始。代价是两组布局的车身间距缩小。
+三台机器人在一张 TurtleBot3 地图上分担七项任务。先求解分工，再调整冲突路线，最后在 Gazebo 里同时行驶。改成只在冲突路段等待后，三组布局各节省了 **14.10 至 19.58 秒**。两车交会时还剩多少空间？
+
+**[下载四组同步回放](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/factors.zip)** · [12 次运行明细](docs/factors.csv) · [逐项对照差值](docs/factor-deltas.csv) · [原始记录](examples/factors) · [复现步骤](experiments/gazebo)
+
+## 第 63 组的车身净距为什么又缩小了？
+
+固定任务、路线和放行规则，单独改变两个因素。给控制器收到的位置加上 **4 毫米偏移**，两车最小净距从 **103.805 毫米降到 98.321 毫米**。把放行通知延后 80 至 320 毫秒，R3 多等了 **0.16 秒**，最小净距和车队完工时间都没变。
+
+![第 63 组分别加入通知延迟和位置偏移。无论是否延迟，位置偏移均让最小净距缩小 5.484 毫米，仍高于 50 毫米要求。](docs/factors.svg)
+
+解压后打开 `factors.html`。点击第一组的**最小净距**，在 **58.88 秒**，R2 正从等待放行的 R3 旁边通过。再点 **R3 恢复指令**，无延迟时 R3 在 **61.82 秒**收到移动指令，有延迟时是 **61.98 秒**。这时两车已经错开，四组最后返场的都是 R2。
+
+[12 次 Gazebo 仿真](https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/53016602563)使用三个仿真种子，每次重新启动。每种条件下三份记录逐字节相同，合计只有**四份不同的轨迹**。偏移和延迟均按固定公式生成。这组结果能说明单一布局下的重复性，无法据此估计真实环境中的波动。
+
+```sh
+python -m tools.factors --svg gaps.svg --deltas paired.csv
+python -m tools.factor_player compare.html
+```
+
+## 只在冲突路段等待，能节省多少时间？
+
+之前的九次仿真选取了三组无法靠错峰出发解决的布局，保持分工、顺序和重规划后的路线一致。把每走一格都等齐三台车改成只在冲突路段等待，三组都提前完工，没有任务比原来更晚开始。代价是两组布局的车身间距缩小。
 
 **[下载九组离线回放](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/fleet-player.zip)** · [完工与服务时间明细](docs/coordination.csv) · [原始记录](examples/fleet) · [复现步骤](experiments/gazebo)
 

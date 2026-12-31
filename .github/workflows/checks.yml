@@ -56,6 +56,15 @@ jobs:
           python -m tools.fleet_player --html /tmp/fleet.html
           python -m zipfile -e docs/fleet-player.zip /tmp/download
           cmp /tmp/fleet.html /tmp/download/fleet.html
+      - name: Recheck all twelve matched drives and the offline comparison player
+        run: |
+          python -m tools.factors --map turtle/maps/my_map_trinary.yaml --svg /tmp/factors.svg --deltas /tmp/factor-deltas.csv > /tmp/factors.csv
+          diff -q docs/factors.csv /tmp/factors.csv
+          diff -q docs/factor-deltas.csv /tmp/factor-deltas.csv
+          diff -q docs/factors.svg /tmp/factors.svg
+          python -m tools.factor_player /tmp/factors.html
+          python -m zipfile -e docs/factors.zip /tmp/factor-download
+          cmp /tmp/factors.html /tmp/factor-download/factors.html
       - name: Regenerate the navigation grid from the pinned TurtleBot3 map
         run: |
           python tools/make_pillars.py turtle/maps/my_map_trinary.yaml > /tmp/recreated.json

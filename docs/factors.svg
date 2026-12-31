@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="644" role="img" viewBox="0 0 1280 644" font-family="Arial,sans-serif">
+<title>Do clearance delays and position offsets change the closest pass?</title>
+<desc>Four settings on layout 63. Each chart shows three individual simulator runs per setting and their median. Each column has its own labeled scale.</desc>
+<rect x="0" y="0" width="1280" height="644" fill="#f1f5f6"/>
+<rect x="0" y="0" width="1280" height="108" fill="#153344"/>
+<text x="32" y="34" font-size="16" fill="#9cedd9" text-anchor="start" font-weight="700">GAZEBO    /    LAYOUT 63    /    12 DRIVES</text>
+<text x="30" y="82" font-size="39" fill="white" text-anchor="start" font-weight="700">What changes at the closest pass?</text>
+<text x="1248" y="37" font-size="17" fill="#cfdbdf" text-anchor="end" font-weight="400">Minimum required body gap</text>
+<text x="1248" y="81" font-size="32" fill="white" text-anchor="end" font-weight="700">50 mm</text>
+<text x="30" y="157" font-size="18" fill="#4b677b" text-anchor="start" font-weight="700">Condition</text>
+<rect x="16" y="210" width="1248" height="76" fill="white"/>
+<rect x="16" y="210" width="5" height="76" fill="#516a7e"/>
+<text x="34" y="254" font-size="20" fill="#516a7e" text-anchor="start" font-weight="700">Neither</text>
+<rect x="16" y="294" width="1248" height="76" fill="white"/>
+<rect x="16" y="294" width="5" height="76" fill="#2463a6"/>
+<text x="34" y="338" font-size="20" fill="#2463a6" text-anchor="start" font-weight="700">Delay only</text>
+<rect x="16" y="378" width="1248" height="76" fill="white"/>
+<rect x="16" y="378" width="5" height="76" fill="#b45113"/>
+<text x="34" y="422" font-size="20" fill="#b45113" text-anchor="start" font-weight="700">Offset only</text>
+<rect x="16" y="462" width="1248" height="76" fill="white"/>
+<rect x="16" y="462" width="5" height="76" fill="#047164"/>
+<text x="34" y="506" font-size="20" fill="#047164" text-anchor="start" font-weight="700">Both</text>
+<text x="185" y="157" font-size="18" fill="#153344" text-anchor="start" font-weight="700">Min. body gap (mm)</text>
+<text x="185" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">97</text>
+<rect x="185" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="252.0" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">101</text>
+<rect x="252.0" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="319" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">105</text>
+<rect x="319" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="423" y="194" font-size="15" fill="#4b677b" text-anchor="end" font-weight="700">Median</text>
+<circle cx="298.98" cy="233" r="5.5" fill="#516a7e"/>
+<circle cx="298.98" cy="248" r="5.5" fill="#516a7e"/>
+<circle cx="298.98" cy="263" r="5.5" fill="#516a7e"/>
+<text x="423" y="255" font-size="21" fill="#153344" text-anchor="end" font-weight="700">103.805</text>
+<circle cx="298.98" cy="317" r="5.5" fill="#2463a6"/>
+<circle cx="298.98" cy="332" r="5.5" fill="#2463a6"/>
+<circle cx="298.98" cy="347" r="5.5" fill="#2463a6"/>
+<text x="423" y="339" font-size="21" fill="#153344" text-anchor="end" font-weight="700">103.805</text>
+<circle cx="207.13" cy="401" r="5.5" fill="#b45113"/>
+<circle cx="207.13" cy="416" r="5.5" fill="#b45113"/>
+<circle cx="207.13" cy="431" r="5.5" fill="#b45113"/>
+<text x="423" y="423" font-size="21" fill="#153344" text-anchor="end" font-weight="700">98.321</text>
+<circle cx="207.13" cy="485" r="5.5" fill="#047164"/>
+<circle cx="207.13" cy="500" r="5.5" fill="#047164"/>
+<circle cx="207.13" cy="515" r="5.5" fill="#047164"/>
+<text x="423" y="507" font-size="21" fill="#153344" text-anchor="end" font-weight="700">98.321</text>
+<text x="455" y="157" font-size="18" fill="#153344" text-anchor="start" font-weight="700">Max. offset from path (mm)</text>
+<text x="455" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">4</text>
+<rect x="455" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="522.0" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">7.5</text>
+<rect x="522.0" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="589" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">11</text>
+<rect x="589" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="693" y="194" font-size="15" fill="#4b677b" text-anchor="end" font-weight="700">Median</text>
+<circle cx="485.04" cy="233" r="5.5" fill="#516a7e"/>
+<circle cx="485.04" cy="248" r="5.5" fill="#516a7e"/>
+<circle cx="485.04" cy="263" r="5.5" fill="#516a7e"/>
+<text x="693" y="255" font-size="21" fill="#153344" text-anchor="end" font-weight="700">5.569</text>
+<circle cx="484.48" cy="317" r="5.5" fill="#2463a6"/>
+<circle cx="484.48" cy="332" r="5.5" fill="#2463a6"/>
+<circle cx="484.48" cy="347" r="5.5" fill="#2463a6"/>
+<text x="693" y="339" font-size="21" fill="#153344" text-anchor="end" font-weight="700">5.540</text>
+<circle cx="550.73" cy="401" r="5.5" fill="#b45113"/>
+<circle cx="550.73" cy="416" r="5.5" fill="#b45113"/>
+<circle cx="550.73" cy="431" r="5.5" fill="#b45113"/>
+<text x="693" y="423" font-size="21" fill="#153344" text-anchor="end" font-weight="700">9.001</text>
+<circle cx="550.73" cy="485" r="5.5" fill="#047164"/>
+<circle cx="550.73" cy="500" r="5.5" fill="#047164"/>
+<circle cx="550.73" cy="515" r="5.5" fill="#047164"/>
+<text x="693" y="507" font-size="21" fill="#153344" text-anchor="end" font-weight="700">9.001</text>
+<text x="725" y="157" font-size="18" fill="#153344" text-anchor="start" font-weight="700">R3 clearance wait (s)</text>
+<text x="725" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">3</text>
+<rect x="725" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="792.0" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">3.25</text>
+<rect x="792.0" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="859" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">3.5</text>
+<rect x="859" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="963" y="194" font-size="15" fill="#4b677b" text-anchor="end" font-weight="700">Median</text>
+<circle cx="783.96" cy="233" r="5.5" fill="#516a7e"/>
+<circle cx="783.96" cy="248" r="5.5" fill="#516a7e"/>
+<circle cx="783.96" cy="263" r="5.5" fill="#516a7e"/>
+<text x="963" y="255" font-size="21" fill="#153344" text-anchor="end" font-weight="700">3.22</text>
+<circle cx="826.84" cy="317" r="5.5" fill="#2463a6"/>
+<circle cx="826.84" cy="332" r="5.5" fill="#2463a6"/>
+<circle cx="826.84" cy="347" r="5.5" fill="#2463a6"/>
+<text x="963" y="339" font-size="21" fill="#153344" text-anchor="end" font-weight="700">3.38</text>
+<circle cx="773.24" cy="401" r="5.5" fill="#b45113"/>
+<circle cx="773.24" cy="416" r="5.5" fill="#b45113"/>
+<circle cx="773.24" cy="431" r="5.5" fill="#b45113"/>
+<text x="963" y="423" font-size="21" fill="#153344" text-anchor="end" font-weight="700">3.18</text>
+<circle cx="816.12" cy="485" r="5.5" fill="#047164"/>
+<circle cx="816.12" cy="500" r="5.5" fill="#047164"/>
+<circle cx="816.12" cy="515" r="5.5" fill="#047164"/>
+<text x="963" y="507" font-size="21" fill="#153344" text-anchor="end" font-weight="700">3.34</text>
+<text x="995" y="157" font-size="18" fill="#153344" text-anchor="start" font-weight="700">Fleet completion (s)</text>
+<text x="995" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">83.1</text>
+<rect x="995" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="1062.0" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">83.35</text>
+<rect x="1062.0" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="1129" y="194" font-size="14" fill="#4b677b" text-anchor="middle" font-weight="400">83.6</text>
+<rect x="1129" y="209" width="1" height="327" fill="#cfdbdf"/>
+<text x="1233" y="194" font-size="15" fill="#4b677b" text-anchor="end" font-weight="700">Median</text>
+<circle cx="1096.84" cy="233" r="5.5" fill="#516a7e"/>
+<circle cx="1096.84" cy="248" r="5.5" fill="#516a7e"/>
+<circle cx="1096.84" cy="263" r="5.5" fill="#516a7e"/>
+<text x="1233" y="255" font-size="21" fill="#153344" text-anchor="end" font-weight="700">83.48</text>
+<circle cx="1096.84" cy="317" r="5.5" fill="#2463a6"/>
+<circle cx="1096.84" cy="332" r="5.5" fill="#2463a6"/>
+<circle cx="1096.84" cy="347" r="5.5" fill="#2463a6"/>
+<text x="1233" y="339" font-size="21" fill="#153344" text-anchor="end" font-weight="700">83.48</text>
+<circle cx="1043.24" cy="401" r="5.5" fill="#b45113"/>
+<circle cx="1043.24" cy="416" r="5.5" fill="#b45113"/>
+<circle cx="1043.24" cy="431" r="5.5" fill="#b45113"/>
+<text x="1233" y="423" font-size="21" fill="#153344" text-anchor="end" font-weight="700">83.28</text>
+<circle cx="1043.24" cy="485" r="5.5" fill="#047164"/>
+<circle cx="1043.24" cy="500" r="5.5" fill="#047164"/>
+<circle cx="1043.24" cy="515" r="5.5" fill="#047164"/>
+<text x="1233" y="507" font-size="21" fill="#153344" text-anchor="end" font-weight="700">83.28</text>
+<text x="30" y="575" font-size="18" fill="#153344" text-anchor="start" font-weight="400">Dots show Gazebo seeds 42, 314 and 2026 from top to bottom. Each column zooms into its measured range.</text>
+<text x="30" y="611" font-size="17" fill="#4b677b" text-anchor="start" font-weight="400">Delay holds clearance notices for 80–320 ms. Offset shifts steering positions by 4 mm. All twelve runs use the same plan.</text>
+</svg>

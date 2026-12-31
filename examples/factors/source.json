@@ -1,0 +1,76 @@
+{
+  "run": "https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/53016602563",
+  "layout": 63,
+  "map_commit": "5c00d19e09c9844cb2c625e2f83e8e71daf3c611",
+  "plan_sha256": "e2a55c7fa1cc5ec6c2af39010f537de1bfd1c33bb2a23feeafd35dceef229ee1",
+  "orders": {
+    "42": [
+      "local",
+      "delay",
+      "offset",
+      "stress"
+    ],
+    "314": [
+      "offset",
+      "stress",
+      "delay",
+      "local"
+    ],
+    "2026": [
+      "stress",
+      "local",
+      "offset",
+      "delay"
+    ]
+  },
+  "csv_sha256": {
+    "42-local": "ff1e0c96f0d7a505140d22fc6ca65709ea4f7378a4992dcabf74827a65b1e6de",
+    "42-delay": "49f5be2a788b65a32cafb8a9c0888f284230278397edb429d4ff3efdaf261c96",
+    "42-offset": "3172b8b2203708cfa429b28dc8367a473886e7713f3c33fa7ce50b614864ef07",
+    "42-stress": "028201128ab7f6be1dd8c1a3df7e304274d1d5fc6efbf377d3504341b04be7fe",
+    "314-local": "ff1e0c96f0d7a505140d22fc6ca65709ea4f7378a4992dcabf74827a65b1e6de",
+    "314-delay": "49f5be2a788b65a32cafb8a9c0888f284230278397edb429d4ff3efdaf261c96",
+    "314-offset": "3172b8b2203708cfa429b28dc8367a473886e7713f3c33fa7ce50b614864ef07",
+    "314-stress": "028201128ab7f6be1dd8c1a3df7e304274d1d5fc6efbf377d3504341b04be7fe",
+    "2026-local": "ff1e0c96f0d7a505140d22fc6ca65709ea4f7378a4992dcabf74827a65b1e6de",
+    "2026-delay": "49f5be2a788b65a32cafb8a9c0888f284230278397edb429d4ff3efdaf261c96",
+    "2026-offset": "3172b8b2203708cfa429b28dc8367a473886e7713f3c33fa7ce50b614864ef07",
+    "2026-stress": "028201128ab7f6be1dd8c1a3df7e304274d1d5fc6efbf377d3504341b04be7fe"
+  },
+  "trace_files": {
+    "42-local": "42-local.csv.gz",
+    "42-delay": "42-delay.csv.gz",
+    "42-offset": "42-offset.csv.gz",
+    "42-stress": "42-stress.csv.gz",
+    "314-local": "42-local.csv.gz",
+    "314-delay": "42-delay.csv.gz",
+    "314-offset": "42-offset.csv.gz",
+    "314-stress": "42-stress.csv.gz",
+    "2026-local": "42-local.csv.gz",
+    "2026-delay": "42-delay.csv.gz",
+    "2026-offset": "42-offset.csv.gz",
+    "2026-stress": "42-stress.csv.gz"
+  },
+  "incomplete_stamps": {
+    "42-local": 0,
+    "42-delay": 0,
+    "42-offset": 0,
+    "42-stress": 0,
+    "314-local": 0,
+    "314-delay": 0,
+    "314-offset": 0,
+    "314-stress": 0,
+    "2026-local": 0,
+    "2026-delay": 0,
+    "2026-offset": 0,
+    "2026-stress": 0
+  },
+  "commit": "4e08e108906e0341425c62b9a22e463d6ada9b66",
+  "packages": {
+    "gazebo": "11.10.2+dfsg-1",
+    "ros-humble-gazebo-plugins": "3.9.0-1jammy.20261110.103613",
+    "ros-humble-gazebo-ros": "3.9.0-1jammy.20261110.093533",
+    "ros-humble-rclpy": "3.3.22-1jammy.20261105.222008",
+    "ros-humble-rmw-cyclonedds-cpp": "1.3.6-1jammy.20261105.210505"
+  }
+}

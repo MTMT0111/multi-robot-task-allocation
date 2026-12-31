@@ -2,7 +2,28 @@
 
 [![Replay checks](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml/badge.svg)](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml) · [中文说明](README.zh-CN.md) · [Solver](task_allocation/core.py) · [100 layouts](docs/sweep.csv)
 
-**Can robots finish sooner if they only wait at conflicts?** On three layouts where departure delays failed, the same robots followed the same replanned paths with two different coordination rules. Releasing moves independently saved **14.10–19.58 seconds** per drive. No job started later. The trade-off was less room between vehicles on two layouts.
+Three robots share seven jobs on a TurtleBot3 map. The solver assigns the jobs, repairs conflicting routes, then tests the plan in Gazebo. Waiting only at conflicts saved **14.10–19.58 seconds** on three layouts. What happened to the space between robots?
+
+**[Download the four-way replay](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/factors.zip)** · [All 12 drives](docs/factors.csv) · [Paired differences](docs/factor-deltas.csv) · [Recorded poses](examples/factors) · [Run it again](experiments/gazebo)
+
+## Which change narrowed the gap on layout 63?
+
+We kept the same assignments, routes and release rule. Adding a **4 mm position offset** to the controller reduced the closest body gap from **103.805 to 98.321 mm**. Delaying clearance messages by 80–320 ms added **0.16 s** to R3’s wait. It left the closest gap and fleet finish time unchanged.
+
+![All four settings on layout 63. The offset reduces clearance by 5.484 mm with or without delayed notifications. The minimum required gap is 50 mm.](docs/factors.svg)
+
+Extract the ZIP and open `factors.html`. Select **Min** on the first card. At **58.88 s** R2 passes R3 while R3 is waiting. Select **R3 resumes**. R3 first receives a movement command at **61.82 s** without delay and **61.98 s** with delay. The closest pass has already happened. R2 returns last in all four settings.
+
+The [12 fresh Gazebo runs](https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/53016602563) used three simulator seeds per setting. Within each setting the logs were byte-identical. That leaves **four distinct traces** on one layout. The offsets and delays follow fixed formulas. These replays show repeatability under those conditions and give no estimate of real-world variability.
+
+```sh
+python -m tools.factors --svg gaps.svg --deltas paired.csv
+python -m tools.factor_player compare.html
+```
+
+## How much time does independent progress save?
+
+In the earlier nine drives, the same robots followed the same replanned paths on three layouts where departure delays failed. Releasing moves independently saved time on all three. No job started later. The trade-off was less room between vehicles on two layouts.
 
 **[Download the nine-run player](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/fleet-player.zip)** · [Results and service times](docs/coordination.csv) · [Recorded poses](examples/fleet) · [Reproduce the trials](experiments/gazebo)
 
@@ -107,7 +128,7 @@ For another scenario, run `python -m task_allocation.replan examples/pillars.jso
 
 The [map generator](tools/make_pillars.py) combines 4 × 4 fine pixels into 20 cm tiles. An entire tile must clear blocked or unknown space and map edges by more than 15 cm. This leaves 249 traversable tiles. Starts, service times, skills and speeds are synthetic. The two special roles draw on [LCOS-R](https://github.com/MTMT0111/lcosr-lunar-construction-system/blob/main/src/lcosr_multi_robot/config/role_rules.yaml).
 
-**Planning boundary.** The assignment solver optimizes independent routes. The traffic checker coordinates departure times separately. Both omit acceleration, turns, tracking errors, battery use and shared equipment. The nine Gazebo trials measure motion under feedback. [Rover Clearance](https://github.com/MTMT0111/rover-clearance) evaluates rectangular footprints on timestamped trajectories.
+**Planning boundary.** The assignment solver optimizes independent routes. The traffic checker coordinates departure times separately. Both omit acceleration, turns, tracking errors, battery use and shared equipment. The Gazebo trials measure motion under feedback. [Rover Clearance](https://github.com/MTMT0111/rover-clearance) evaluates rectangular footprints on timestamped trajectories.
 
 ## Your scenario
 

@@ -1,0 +1,13 @@
+world_seed,changed,fixed,before,after,delta_min_body_gap_m,delta_max_tracking_m,delta_elapsed_s,delta_R3_blocked_s,delta_R3_home_s,delta_R3_step44_command_s
+42,delay,offset_off,local,delay,0.0,-2.9e-05,0.0,0.16,0.14,0.16
+42,delay,offset_on,offset,stress,0.0,0.0,0.0,0.16,0.18,0.16
+42,offset,delay_off,local,offset,-0.005484,0.003432,-0.2,-0.04,-0.26,-0.2
+42,offset,delay_on,delay,stress,-0.005484,0.003461,-0.2,-0.04,-0.22,-0.2
+314,delay,offset_off,local,delay,0.0,-2.9e-05,0.0,0.16,0.14,0.16
+314,delay,offset_on,offset,stress,0.0,0.0,0.0,0.16,0.18,0.16
+314,offset,delay_off,local,offset,-0.005484,0.003432,-0.2,-0.04,-0.26,-0.2
+314,offset,delay_on,delay,stress,-0.005484,0.003461,-0.2,-0.04,-0.22,-0.2
+2026,delay,offset_off,local,delay,0.0,-2.9e-05,0.0,0.16,0.14,0.16
+2026,delay,offset_on,offset,stress,0.0,0.0,0.0,0.16,0.18,0.16
+2026,offset,delay_off,local,offset,-0.005484,0.003432,-0.2,-0.04,-0.26,-0.2
+2026,offset,delay_on,delay,stress,-0.005484,0.003461,-0.2,-0.04,-0.22,-0.2

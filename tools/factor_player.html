@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>Layout 63 · Four synchronized replays</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.45 system-ui,sans-serif;color:#123448;background:#edf3f5;font-variant-numeric:tabular-nums;--ink:#123448;--muted:#526c7c;--line:#d3e1e7}
+body,h1,h2,p{margin:0}.wrap{width:min(1220px,94%);margin:auto}
+header{background:var(--ink);color:white;padding:22px 0 20px}
+.line,nav,.actions,.labels,.readout,.steps{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav,.actions{justify-content:start;gap:7px}
+h1{font-size:clamp(24px,3vw,36px);letter-spacing:-.035em;line-height:1.2}
+.tag{font-weight:750;font-size:12px;letter-spacing:.12em;color:#96e5d5;margin-bottom:6px}
+button,select{font:inherit;font-weight:650;padding:8px 13px;border:1px solid #c4d6df;color:var(--ink);background:white;cursor:pointer;border-radius:7px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ef9939;outline-offset:3px}
+nav button{color:#fff;background:transparent;border-color:#829eae}
+nav button[aria-pressed=true]{background:#98e7d2;color:var(--ink);border-color:#98e7d2}
+button:hover,select:hover{background:#dae8ec;color:var(--ink)}
+.panel,article{background:white;border:1px solid var(--line);border-radius:13px}
+.panel{padding:15px 20px;margin-top:16px}
+#play{background:#006e63;color:white;border-color:#006e63;min-width:92px}
+#clock{font-weight:720;font-size:21px;letter-spacing:-.02em}
+#track{width:100%;margin:10px 0 0;height:21px;accent-color:#007264;cursor:pointer}
+.labels,.caption,.note,.small{font-size:13px;color:var(--muted)}
+.labels{margin-top:-2px}.caption{margin:12px 1px}.note{line-height:1.6;margin:14px 0 28px}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+article{padding:15px;border-top:5px solid var(--tone)}
+h2{font-size:19px;font-weight:740;color:var(--tone)}
+.readout{margin:8px 0}.readout b{font-size:25px;letter-spacing:-.04em}.pair{font-weight:650}
+canvas{display:block;width:100%;aspect-ratio:1;background:#e2ecef;border-radius:6px}
+.steps{font-size:13px;font-weight:650;margin:9px 0;gap:2px}
+.steps span{border-bottom:3px solid;padding-bottom:3px}
+.nearest,.resume{width:100%;padding:8px 4px;font-size:14px;border-color:var(--tone);color:var(--tone);margin-top:8px}
+.resume{border-color:var(--line);color:var(--ink)}
+.finish{border-top:1px solid var(--line);padding-top:9px;margin-top:11px;font-size:14px}
+@media(max-width:940px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}canvas{max-width:315px;margin:auto}}
+@media(max-width:590px){.line{gap:12px}header{padding-top:16px}.panel{padding:12px}.actions{gap:5px}button,select{padding:7px 9px;font-size:14px}.caption{font-size:12px}article{padding:9px}#cards{gap:8px}h2{font-size:16px}.readout{gap:2px}.readout b{font-size:20px}.small,.pair,.steps,.finish{font-size:11px}.nearest{font-size:12px}.steps span{border-bottom-width:2px}}
+@media(max-width:380px){#cards{grid-template-columns:1fr}}
+</style>
+<header><div class="wrap line"><div><div class="tag">GAZEBO / LAYOUT 63</div><h1 id="title"></h1></div><nav aria-label="Gazebo seed">
+  <span id="seedLabel"></span><button data-seed="42">42</button><button data-seed="314">314</button><button data-seed="2026">2026</button>
+  <button id="lang"></button>
+</nav></div></header>
+<main class="wrap">
+<section class="panel">
+ <div class="line"><div class="actions">
+  <button id="play"></button><button id="reset"></button>
+  <select id="speed" aria-label="Speed"><option value=".25">0.25×</option><option value="1">1×</option><option value="4" selected>4×</option><option value="8">8×</option></select>
+  <button id="worst"></button>
+ </div><div id="clock"></div></div>
+ <input type="range" id="track" aria-label="Simulation time" min="0" step="1">
+ <div class="labels"><span>0 s</span><span id="elapsed"></span><span id="duration"></span></div>
+</section>
+<p id="legend" class="caption"></p>
+<section id="cards"></section>
+<p id="note" class="note"></p>
+</main>
+<script>
+'use strict';
+const {grid,paths,runs,traces}=__DATA__;
+const $=id=>document.getElementById(id);
+const policies=['local','delay','offset','stress'],tones=['#516a7e','#2463a6','#b45113','#047164'];
+const names=['R1','R2','R3'],colors=['#007463','#284fb1','#ac4700'];
+const backdrop=document.createElement('canvas'),ctx=backdrop.getContext('2d');
+backdrop.width=backdrop.height=600;
+ctx.fillStyle='#d5e3e9';ctx.fillRect(0,0,600,600);
+const px=x=>(x-3.5)*24,py=y=>(y-3)*24;
+ctx.fillStyle='#fff';
+grid.forEach((row,y)=>[...row].forEach((cell,x)=>{if(cell==='.')ctx.fillRect(px(x),py(y),24,24)}));
+ctx.lineWidth=3;ctx.setLineDash([5,6]);
+names.forEach((r,i)=>{ctx.beginPath();ctx.strokeStyle=colors[i]+'66';
+  for(const [x,y] of paths[r])ctx.lineTo(px(x+.5),py(y+.5));ctx.stroke()});
+let zh=navigator.language.startsWith('zh'),seed='42',time=0,end=0,playing=false,previous=0,raf,nearest,views=[];
+const t=(en,cn)=>zh?cn:en,sec=x=>(x/1000).toFixed(2)+' s',gap=f=>(f[1]/1000).toFixed(3)+' mm';
+function label(){ $('play').textContent=playing?t('Pause','暂停'):time>=end?t('Replay','重播'):t('Play','播放') }
+function setTime(ms){
+  time=Math.max(0,Math.min(end,ms));$('track').value=time;$('clock').textContent=sec(time)+' / '+sec(end);label();
+  for(const view of views){
+    const frames=view.frames;
+    let left=0,right=frames.length;
+    while(left+1<right){let mid=(left+right)>>1;if(frames[mid][0]<=time)left=mid;else right=mid}
+    if(view.index===left)continue;
+    view.index=left;
+    const f=frames[left], g=view.g;
+    view.gap.textContent=gap(f);view.pair.textContent=names[f[2]]+' – '+names[f[3]];
+    const waiting=view.ready<=f[0]&&f[0]<view.resume;
+    view.stamp.textContent=(waiting?t('R3 waiting · ','R3 等待中 · '):left===frames.length-1?t('Home · ','已返场 · '):t('Frame · ','采样 · '))+sec(f[0]);
+    g.drawImage(backdrop,0,0);
+    const points=names.map((r,i)=>{
+      const j=4+4*i;
+      view.steps[i].textContent=r+' '+f[j]+'/'+(paths[r].length-1);
+      g.lineWidth=6;g.strokeStyle=colors[i];g.lineCap='round';g.lineJoin='round';g.beginPath();
+      for(let k=0;k<=left;k+=5)g.lineTo(px(frames[k][j+1]/20000),py(-frames[k][j+2]/20000));
+      const x=px(f[j+1]/20000),y=py(-f[j+2]/20000);g.lineTo(x,y);g.stroke();
+      return [x,y,-f[j+3]/10000]});
+    g.lineWidth=4;g.strokeStyle='#173348';g.setLineDash([5,7]);g.beginPath();
+    g.moveTo(...points[f[2]].slice(0,2));g.lineTo(...points[f[3]].slice(0,2));g.stroke();g.setLineDash([]);
+    points.forEach(([x,y,a],i)=>{g.save();g.translate(x,y);g.rotate(a);
+      g.beginPath();g.arc(0,0,18,0,2*Math.PI);g.fillStyle=colors[i];g.fill();g.strokeStyle='white';g.lineWidth=3;g.stroke();
+      g.beginPath();g.moveTo(12,0);g.lineTo(-9,-9);g.lineTo(-5,0);g.lineTo(-9,9);g.closePath();g.fillStyle='white';g.fill();g.restore()});
+  }
+}
+function pause(){playing=false;cancelAnimationFrame(raf);label()}
+function seek(ms){pause();setTime(ms)}
+function step(now){
+  if(!playing)return;
+  setTime(time+(now-previous)*Number($('speed').value));previous=now;
+  if(time>=end)pause();else raf=requestAnimationFrame(step)
+}
+function load(reset){
+  pause();document.documentElement.lang=zh?'zh-CN':'en';$('lang').textContent=zh?'English':'中文';
+  $('title').textContent=t('The same route, four conditions','同一路线，四种条件');
+  $('seedLabel').textContent=t('World seed','仿真种子');
+  for(const b of document.querySelectorAll('[data-seed]'))b.setAttribute('aria-pressed',String(b.dataset.seed===seed));
+  $('reset').textContent=t('Reset','回到起点');$('worst').textContent=t('Smallest gap','最小净距');
+  const same=Object.values(runs).every(run=>policies.every(p=>run[p]===runs[seed][p]));
+  $('elapsed').textContent=same?t('Each condition repeats across seeds','每种条件的三次记录完全相同'):t('Shared simulation time','共用仿真时间轴');
+  $('legend').textContent=t('Body gaps exclude both 15 cm radii. Select a minimum to align every drive to that time. The dashed line joins the closest pair.','车身净距已扣除两个 15 厘米的半径。点击各组最小值，同步查看这一时刻。虚线连接最近的两辆车。');
+  $('note').textContent=t('Each column is a fresh run. Delay adds 80–320 ms to clearance notifications. Offset shifts steering positions by 4 mm. The emergency stop and this display use world positions. Required gap 50 mm. The player holds each last sample through the final return, skips the parked tail, and uses sampled minima. The audit also interpolates between frames.','每组均重新启动仿真。放行通知延迟 80–320 毫秒，控制位置偏移量 4 毫米。紧急停车和画面使用仿真世界位姿。要求净距至少 50 毫米。回放保留截至返场的全部同步采样，提前完成的组停在终点。此处展示采样最小值，离线复核还检查两帧之间的线性插值。');
+  $('cards').replaceChildren();views=[];end=0;nearest=null;
+  policies.forEach((policy,i)=>{
+    const {frames,nearest:k,ready,resume}=traces[runs[seed][policy]],low=frames[k],finish=frames.at(-1)[0];
+    const title=t(['Neither','Delay only','Offset only','Both'][i],['无干扰','仅延迟','仅偏移','延迟与偏移'][i]);
+    const a=document.createElement('article');a.style.setProperty('--tone',tones[i]);
+    a.innerHTML='<h2>'+title+'</h2><div class="readout"><b></b><span class="pair"></span></div><canvas width="600" height="600"></canvas><div class="steps"><span></span><span></span><span></span></div><div class="small"></div><button class="nearest"></button><div class="line finish"><span>'+t('Finish','完工')+'</span><b>'+sec(finish)+'</b></div>';
+    const button=a.querySelector('button');button.textContent=t('Min ','最小 ')+gap(low)+' · '+sec(low[0]);
+    button.onclick=()=>seek(low[0]);
+    const move=document.createElement('button');move.className='resume';
+    move.textContent=t('R3 resumes · ','R3 恢复指令 · ')+sec(resume);
+    move.onclick=()=>seek(resume);button.after(move);
+    const steps=a.querySelectorAll('.steps span');steps.forEach((s,j)=>s.style.color=colors[j]);
+    a.querySelector('canvas').setAttribute('aria-label',title);
+    $('cards').append(a);views.push({frames,ready,resume,steps,g:a.querySelector('canvas').getContext('2d'),
+      gap:a.querySelector('.readout b'),pair:a.querySelector('.pair'),stamp:a.querySelector('.small')});
+    if(nearest===null||low[1]<nearest[1])nearest=low;end=Math.max(end,finish)
+  });
+  $('track').max=end;$('duration').textContent=sec(end);setTime(reset?nearest[0]:time)
+}
+for(const b of document.querySelectorAll('[data-seed]'))b.onclick=()=>{seed=b.dataset.seed;load(true)};
+$('lang').onclick=()=>{zh=!zh;load(false)};
+$('reset').onclick=()=>seek(0);$('worst').onclick=()=>seek(nearest[0]);
+$('track').oninput=e=>seek(Number(e.target.value));
+$('track').onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();seek(time+(e.key==='ArrowLeft'?-20:20))
+  }
+};
+$('play').onclick=()=>{if(playing){pause();return}if(time>=end)setTime(0);
+  playing=true;previous=performance.now();label();raf=requestAnimationFrame(step)};
+load(true);
+</script>
+</html>
