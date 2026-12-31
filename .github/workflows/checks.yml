@@ -50,6 +50,9 @@ jobs:
           diff -q docs/fleet.csv /tmp/fleet.csv
           python -m tools.fleet_figure --svg /tmp/fleet.svg
           diff -q docs/fleet.svg /tmp/fleet.svg
+          python -m tools.coordination --map turtle/maps/my_map_trinary.yaml --svg /tmp/coordination.svg > /tmp/coordination.csv
+          diff -q docs/coordination.csv /tmp/coordination.csv
+          diff -q docs/coordination.svg /tmp/coordination.svg
           python -m tools.fleet_player --html /tmp/fleet.html
           python -m zipfile -e docs/fleet-player.zip /tmp/download
           cmp /tmp/fleet.html /tmp/download/fleet.html

@@ -4,19 +4,28 @@
 
 Each of the three layouts defeated departure delays on fixed paths. The [replanner](../../task_allocation/replan.py) keeps the original job owners and order. The simulator then drives three differential-drive models in one shared world per layout. All three must finish their service holds and return home.
 
+## Compare release conditions
+
+The same routes run under three policies. Each step retains a minimum one-second duration. The earlier [barrier runs](../../docs/fleet.csv) wait for every robot to settle at every step. In the [six new trials](https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/52935004949) each robot advances on its own clock. The [dependency builder](dependencies.py) compares every pair of moves, including holds. If their closed segments are closer than 40 cm, the later move requires the earlier move to finish. When the endpoint still blocks the way, the next segment starts there and extends the wait through departure. Same-step conflicts are rejected. Dependencies point back to earlier planned steps, precluding a circular wait in the plan.
+
+**Local** releases the move on the next sample after all prerequisites clear. **Stress** delays each notification by 80–320 ms according to robot and step number. It also adds a rotating 4 mm offset to the XY position used for steering. Both use a centralized controller, synchronized world measurements and the same independent ground-truth emergency stop. These delays are injected into the release logic only. They do not simulate the full ROS network.
+
+The [comparison CSV](../../docs/coordination.csv) includes when each job started and each robot returned. The blocked columns count sampled time held specifically for outstanding clearance, excluding planned service and planned waits. In layout 83 the local controller held R2 for 7.36 additional seconds. Even so, job D began at 60.66 s instead of 69.44 s. In layout 63 R3 waited 3.22 s and passed much closer to R2. The stressed runs finished slightly earlier than the local runs in these recordings. One drive per condition cannot establish a benefit from disturbances.
+
 ## Inspect the recordings
 
 From the repository root, using Python 3.10+ and its standard library, run
 
 ```sh
 python -m experiments.gazebo.replay
+python -m tools.coordination --svg comparison.svg
 python -m tools.fleet_player --html fleet.html
 python -m tools.fleet_figure --svg fleet.svg
 ```
 
 Open `fleet.html` locally. The player starts at the closest sampled pass. Select a job to jump to its service start or use the slider to step through the 50 Hz samples. The player and [figure](../../docs/fleet.svg) stop at fleet completion. The audit includes an additional stationary second on each drive.
 
-For layout 83, R2 waits at cell (24,20) from 34.82 to 39.00 s and (24,17) from 43.44 to 62.52 s. These two holds span 16 planning ticks but last **23.26 simulated seconds**. Job D starts at 69.44 s. R2 returns at 97.06 s, well before R3 at 126.18 s.
+In the barrier run for layout 83, R2 waits at cell (24,20) from 34.82 to 39.00 s and (24,17) from 43.44 to 62.52 s. These two holds span 16 planning ticks but last **23.26 simulated seconds**. Job D starts at 69.44 s. R2 returns at 97.06 s, well before R3 at 126.18 s.
 
 ### Include wall clearance
 
@@ -26,6 +35,7 @@ Without the fine map the wall column stays empty. To reproduce the complete [CSV
 git clone https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot.git turtle
 git -C turtle checkout --detach 5c00d19e09c9844cb2c625e2f83e8e71daf3c611
 python -m experiments.gazebo.replay --map turtle/maps/my_map_trinary.yaml
+python -m tools.coordination --map turtle/maps/my_map_trinary.yaml
 ```
 
 The [scene builder](scene.py) verifies the source map and uses the 5 cm pixels of the PGM. Occupied and unknown runs form 170 rectangular boxes plus four map boundaries. The 20 cm planning grid already includes a clearance allowance, so using those tiles as physical walls would count that allowance twice. The image's upper left is the simulation origin. Cell (x,y) maps to ((x + 0.5) × 0.2, −(y + 0.5) × 0.2) metres.
@@ -38,6 +48,8 @@ The [manual workflow](../../.github/workflows/fleet.yml) runs layouts 11, 63 and
 source /opt/ros/humble/setup.bash
 bash experiments/gazebo/run.sh 83 turtle/maps/my_map_trinary.yaml trial-83
 python3 -m experiments.gazebo.replay --seed 83 --trace trial-83/poses.csv --map turtle/maps/my_map_trinary.yaml
+bash experiments/gazebo/run.sh 83 turtle/maps/my_map_trinary.yaml trial-local local
+python3 -m experiments.gazebo.replay --seed 83 --policy local --trace trial-local/poses.csv --map turtle/maps/my_map_trinary.yaml
 ```
 
 [The runner](run.sh) starts a local Gazebo server with a dedicated ROS domain, local-only discovery and unique per-trial topics. The model uses a 0.15 m body radius, 0.16 m wheel separation and 0.033 m wheel radius. Each robot publishes world odometry on its own topic. The [driver](trial.py) groups by identical integer nanosecond stamps before sending any commands. A new run can differ with message scheduling and physics timing. Its results should be audited on their own.
@@ -53,4 +65,6 @@ python3 -m experiments.gazebo.replay --seed 83 --trace trial-83/poses.csv --map 
 
 Each `examples/fleet/<seed>.csv.gz` is the losslessly compressed `poses.csv` of its corresponding workflow artifact. [Source metadata](../../examples/fleet/source.json) lists the source commit, map revision, simulator packages and SHA-256 digests of the **uncompressed** files. Each row contains the simulation stamp, count of completed steps and three sets of x, y, yaw, commanded linear velocity and commanded angular velocity. Units are metres, radians and seconds, with timestamps in nanoseconds. The archived files contain 17,171 complete triples with no gaps over 20 ms. The player uses all 17,021 triples through completion.
 
-Each layout was run once. Controller feedback uses simulator world poses. Jobs are timed holds without manipulation. Interpolation models motion between samples and cannot certify the full dynamics, noisy localization or real hardware. The elapsed times are simulated time from the first synchronized pose to the last barrier. They exclude startup and the parked tail. The experiments do not establish an optimal joint schedule.
+The above counts refer to the barrier trials. [The independent archive](../../examples/fleet/independent.json) adds six files named `<seed>-<policy>.csv.gz`. They replace the shared step counter with three per-robot counters. Across both archives, 46,526 triples include nine stationary tails. The player keeps 46,076 through completion. Use `--policy stress` and pass `stress` as the fourth runner argument to reproduce the disturbances. The workflow input `independent` runs both policies, while `barrier` runs the original control.
+
+Each layout was run once per policy using the same simulator package versions. Jobs are timed holds without manipulation. Interpolation models motion between samples and cannot certify the full dynamics, noisy localization or real hardware. Elapsed times are simulated time from the first synchronized pose to the last return. They exclude startup and the parked tail. The experiments do not establish an optimal joint schedule.

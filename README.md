@@ -2,21 +2,28 @@
 
 [![Replay checks](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml/badge.svg)](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml) · [中文说明](README.zh-CN.md) · [Solver](task_allocation/core.py) · [100 layouts](docs/sweep.csv)
 
-**Can three robots follow their schedules without getting too close?** On 100 layouts of a [TurtleBot3 map](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/5c00d19e09c9844cb2c625e2f83e8e71daf3c611/maps), adjusting departure times worked for 97. For the remaining three, I kept the assignments and visit orders, replanned the paths and drove all three robots together in Gazebo.
+**Can robots finish sooner if they only wait at conflicts?** On three layouts where departure delays failed, the same robots followed the same replanned paths with two different coordination rules. Releasing moves independently saved **14.10–19.58 seconds** per drive. No job started later. The trade-off was less room between vehicles on two layouts.
 
-**[Download the offline player](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/fleet-player.zip)** · [Recorded poses and commands](examples/fleet) · [Run log](https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/52714777138) · [Reproduce the drives](experiments/gazebo)
+**[Download the nine-run player](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/fleet-player.zip)** · [Results and service times](docs/coordination.csv) · [Recorded poses](examples/fleet) · [Reproduce the trials](experiments/gazebo)
 
-Extract the ZIP and open `fleet.html` in a browser. Jump to the closest pass on layout 11. At 29.64 s the bodies were **9.99 cm apart**, against a 5 cm requirement.
+![Finish times, minimum body gaps and tracking errors for nine three-robot Gazebo trials](docs/coordination.svg)
 
-![Three simultaneous Gazebo drives, their closest passes and actual completion times](docs/fleet.svg)
+Extract the ZIP, open `fleet.html`, choose **Seed 63**, then switch between **Barrier**, **Local** and **Stress**. Select **Closest pass** for each. Independent progress cut the finish time from 97.58 to 83.48 s. The minimum body gap also fell from 26.56 to 10.38 cm. With simulated notification delays and position errors it reached 9.83 cm, still above the 5 cm requirement.
 
-| Layout | Planned finish | Gazebo finish | Minimum body gap | Minimum wall gap |
+| Layout | Every step | At conflicts | Time saved | Closest body gap, before → after |
 | --- | ---: | ---: | ---: | ---: |
-| 11 | 66 s | 116.60 s | 9.99 cm | 14.38 cm |
-| 63 | 56 s | 97.58 s | 26.56 cm | 14.39 cm |
-| 83 | 78 s | 126.18 s | 10.45 cm | 14.37 cm |
+| 11 | 116.60 s | 97.02 s | 19.58 s | 9.99 → 24.29 cm |
+| 63 | 97.58 s | 83.48 s | 14.10 s | 26.56 → 10.38 cm |
+| 83 | 126.18 s | 110.36 s | 15.82 s | 10.45 → 10.43 cm |
 
-All 21 service intervals and nine returns passed the [replay checks](docs/fleet.csv). The controller waits for every robot at each grid step. Turning, braking, settling and waiting for teammates all count towards simulation time. The largest observed deviation from a reserved segment was 5.60 mm. The three trials used simulated world poses at 50 Hz, one run per layout. The other 97 layouts were checked geometrically.
+The [local controller](experiments/gazebo/independent.py) waits for the earlier robot to clear a conflicting segment, including its endpoint. Other robots can advance. The coordinator still reads synchronized poses centrally at 50 Hz. The [six new drives](https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/52935004949) and [three reference drives](https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/52714777138) each ran once in Gazebo. All 63 timed service intervals and 27 returns passed replay checks. The 97 other layouts on the [TurtleBot3 map](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/5c00d19e09c9844cb2c625e2f83e8e71daf3c611/maps) were evaluated geometrically.
+
+```sh
+python -m tools.coordination --svg comparison.svg
+python -m tools.fleet_player --html fleet.html
+```
+
+Run in the repository root using Python 3.10+ with fresh output names. The [full audit](experiments/gazebo) also checks wall clearance with the pinned map.
 
 ## When is it worth driving farther?
 
@@ -100,7 +107,7 @@ For another scenario, run `python -m task_allocation.replan examples/pillars.jso
 
 The [map generator](tools/make_pillars.py) combines 4 × 4 fine pixels into 20 cm tiles. An entire tile must clear blocked or unknown space and map edges by more than 15 cm. This leaves 249 traversable tiles. Starts, service times, skills and speeds are synthetic. The two special roles draw on [LCOS-R](https://github.com/MTMT0111/lcosr-lunar-construction-system/blob/main/src/lcosr_multi_robot/config/role_rules.yaml).
 
-**Planning boundary.** The assignment solver optimizes independent routes. The traffic checker coordinates departure times separately. Both omit acceleration, turns, tracking errors, battery use and shared equipment. Only the three Gazebo trials measure motion under feedback. [Rover Clearance](https://github.com/MTMT0111/rover-clearance) evaluates rectangular footprints on timestamped trajectories.
+**Planning boundary.** The assignment solver optimizes independent routes. The traffic checker coordinates departure times separately. Both omit acceleration, turns, tracking errors, battery use and shared equipment. The nine Gazebo trials measure motion under feedback. [Rover Clearance](https://github.com/MTMT0111/rover-clearance) evaluates rectangular footprints on timestamped trajectories.
 
 ## Your scenario
 

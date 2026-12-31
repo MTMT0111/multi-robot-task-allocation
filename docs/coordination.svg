@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1180 728" width="1180" height="728" font-family="Arial, sans-serif">
+<title>Step-by-step barriers and independent progress on identical routes</title>
+<desc>Each row shows one three-robot Gazebo drive. Body gap excludes both radii. Tracking measures the worst distance from the reserved segment.</desc>
+<rect x="0" y="0" width="1180.00" height="728" rx="0" fill="#f5f9fa"/>
+<rect x="0" y="0" width="1180.00" height="115" rx="0" fill="#142f42"/>
+<text x="32" y="37" font-size="16" fill="#91eddb" text-anchor="start" font-weight="700">GAZEBO    /    3 LAYOUTS    /    9 DRIVES</text>
+<text x="32" y="86" font-size="38" fill="white" text-anchor="start" font-weight="700">When should a robot wait for its teammates?</text>
+<text x="32" y="151" font-size="14" fill="#4b6278" text-anchor="start" font-weight="700">SEED</text>
+<text x="138" y="151" font-size="14" fill="#4b6278" text-anchor="start" font-weight="700">RELEASE RULE</text>
+<text x="345" y="151" font-size="14" fill="#4b6278" text-anchor="start" font-weight="700">TIME UNTIL ALL THREE RETURN</text>
+<text x="797" y="151" font-size="14" fill="#4b6278" text-anchor="start" font-weight="700">SAVED</text>
+<text x="929" y="151" font-size="14" fill="#4b6278" text-anchor="start" font-weight="700">BODY GAP</text>
+<text x="1052" y="151" font-size="14" fill="#4b6278" text-anchor="start" font-weight="700">TRACK ERROR</text>
+<rect x="18" y="170" width="1144.00" height="138" rx="12" fill="white"/>
+<text x="34" y="256" font-size="36" fill="#142f42" text-anchor="start" font-weight="700">11</text>
+<text x="138" y="205" font-size="18" fill="#61798c" text-anchor="start" font-weight="700">Every step</text>
+<rect x="345" y="189" width="310.00" height="18" rx="4" fill="#e4edf1"/>
+<rect x="345" y="189" width="286.46" height="18" rx="4" fill="#61798c"/>
+<text x="753" y="205" font-size="19" fill="#142f42" text-anchor="end" font-weight="700">116.60 s</text>
+<text x="866" y="205" font-size="19" fill="#61798c" text-anchor="end" font-weight="700">—</text>
+<text x="1019" y="205" font-size="18" fill="#142f42" text-anchor="end" font-weight="400">9.99 cm</text>
+<text x="1146" y="205" font-size="18" fill="#4b6278" text-anchor="end" font-weight="400">5.45 mm</text>
+<text x="138" y="251" font-size="18" fill="#007566" text-anchor="start" font-weight="700">At conflicts</text>
+<rect x="345" y="235" width="310.00" height="18" rx="4" fill="#e4edf1"/>
+<rect x="345" y="235" width="238.36" height="18" rx="4" fill="#007566"/>
+<text x="753" y="251" font-size="19" fill="#142f42" text-anchor="end" font-weight="700">97.02 s</text>
+<text x="866" y="251" font-size="19" fill="#007566" text-anchor="end" font-weight="700">16.79%</text>
+<text x="1019" y="251" font-size="18" fill="#142f42" text-anchor="end" font-weight="400">24.29 cm</text>
+<text x="1146" y="251" font-size="18" fill="#4b6278" text-anchor="end" font-weight="400">5.54 mm</text>
+<text x="138" y="297" font-size="18" fill="#335abe" text-anchor="start" font-weight="700">With disturbances</text>
+<rect x="345" y="281" width="310.00" height="18" rx="4" fill="#e4edf1"/>
+<rect x="345" y="281" width="237.82" height="18" rx="4" fill="#335abe"/>
+<text x="753" y="297" font-size="19" fill="#142f42" text-anchor="end" font-weight="700">96.80 s</text>
+<text x="866" y="297" font-size="19" fill="#335abe" text-anchor="end" font-weight="700">16.98%</text>
+<text x="1019" y="297" font-size="18" fill="#142f42" text-anchor="end" font-weight="400">24.62 cm</text>
+<text x="1146" y="297" font-size="18" fill="#4b6278" text-anchor="end" font-weight="400">8.97 mm</text>
+<rect x="18" y="326" width="1144.00" height="138" rx="12" fill="white"/>
+<text x="34" y="412" font-size="36" fill="#142f42" text-anchor="start" font-weight="700">63</text>
+<text x="138" y="361" font-size="18" fill="#61798c" text-anchor="start" font-weight="700">Every step</text>
+<rect x="345" y="345" width="310.00" height="18" rx="4" fill="#e4edf1"/>
+<rect x="345" y="345" width="239.74" height="18" rx="4" fill="#61798c"/>
+<text x="753" y="361" font-size="19" fill="#142f42" text-anchor="end" font-weight="700">97.58 s</text>
+<text x="866" y="361" font-size="19" fill="#61798c" text-anchor="end" font-weight="700">—</text>
+<text x="1019" y="361" font-size="18" fill="#142f42" text-anchor="end" font-weight="400">26.56 cm</text>
+<text x="1146" y="361" font-size="18" fill="#4b6278" text-anchor="end" font-weight="400">5.46 mm</text>
+<text x="138" y="407" font-size="18" fill="#007566" text-anchor="start" font-weight="700">At conflicts</text>
+<rect x="345" y="391" width="310.00" height="18" rx="4" fill="#e4edf1"/>
+<rect x="345" y="391" width="205.09" height="18" rx="4" fill="#007566"/>
+<text x="753" y="407" font-size="19" fill="#142f42" text-anchor="end" font-weight="700">83.48 s</text>
+<text x="866" y="407" font-size="19" fill="#007566" text-anchor="end" font-weight="700">14.45%</text>
+<text x="1019" y="407" font-size="18" fill="#142f42" text-anchor="end" font-weight="400">10.38 cm</text>
+<text x="1146" y="407" font-size="18" fill="#4b6278" text-anchor="end" font-weight="400">5.57 mm</text>
+<text x="138" y="453" font-size="18" fill="#335abe" text-anchor="start" font-weight="700">With disturbances</text>
+<rect x="345" y="437" width="310.00" height="18" rx="4" fill="#e4edf1"/>
+<rect x="345" y="437" width="204.60" height="18" rx="4" fill="#335abe"/>
+<text x="753" y="453" font-size="19" fill="#142f42" text-anchor="end" font-weight="700">83.28 s</text>
+<text x="866" y="453" font-size="19" fill="#335abe" text-anchor="end" font-weight="700">14.65%</text>
+<text x="1019" y="453" font-size="18" fill="#142f42" text-anchor="end" font-weight="400">9.83 cm</text>
+<text x="1146" y="453" font-size="18" fill="#4b6278" text-anchor="end" font-weight="400">9.00 mm</text>
+<rect x="18" y="482" width="1144.00" height="138" rx="12" fill="white"/>
+<text x="34" y="568" font-size="36" fill="#142f42" text-anchor="start" font-weight="700">83</text>
+<text x="138" y="517" font-size="18" fill="#61798c" text-anchor="start" font-weight="700">Every step</text>
+<rect x="345" y="501" width="310.00" height="18" rx="4" fill="#e4edf1"/>
+<rect x="345" y="501" width="310.00" height="18" rx="4" fill="#61798c"/>
+<text x="753" y="517" font-size="19" fill="#142f42" text-anchor="end" font-weight="700">126.18 s</text>
+<text x="866" y="517" font-size="19" fill="#61798c" text-anchor="end" font-weight="700">—</text>
+<text x="1019" y="517" font-size="18" fill="#142f42" text-anchor="end" font-weight="400">10.45 cm</text>
+<text x="1146" y="517" font-size="18" fill="#4b6278" text-anchor="end" font-weight="400">5.60 mm</text>
+<text x="138" y="563" font-size="18" fill="#007566" text-anchor="start" font-weight="700">At conflicts</text>
+<rect x="345" y="547" width="310.00" height="18" rx="4" fill="#e4edf1"/>
+<rect x="345" y="547" width="271.13" height="18" rx="4" fill="#007566"/>
+<text x="753" y="563" font-size="19" fill="#142f42" text-anchor="end" font-weight="700">110.36 s</text>
+<text x="866" y="563" font-size="19" fill="#007566" text-anchor="end" font-weight="700">12.54%</text>
+<text x="1019" y="563" font-size="18" fill="#142f42" text-anchor="end" font-weight="400">10.43 cm</text>
+<text x="1146" y="563" font-size="18" fill="#4b6278" text-anchor="end" font-weight="400">7.27 mm</text>
+<text x="138" y="609" font-size="18" fill="#335abe" text-anchor="start" font-weight="700">With disturbances</text>
+<rect x="345" y="593" width="310.00" height="18" rx="4" fill="#e4edf1"/>
+<rect x="345" y="593" width="270.35" height="18" rx="4" fill="#335abe"/>
+<text x="753" y="609" font-size="19" fill="#142f42" text-anchor="end" font-weight="700">110.04 s</text>
+<text x="866" y="609" font-size="19" fill="#335abe" text-anchor="end" font-weight="700">12.79%</text>
+<text x="1019" y="609" font-size="18" fill="#142f42" text-anchor="end" font-weight="400">10.67 cm</text>
+<text x="1146" y="609" font-size="18" fill="#4b6278" text-anchor="end" font-weight="400">9.29 mm</text>
+<text x="32" y="659" font-size="18" fill="#142f42" text-anchor="start" font-weight="400">Disturbances add 80–320 ms to clearance messages and a rotating 4 mm position offset.</text>
+<text x="32" y="695" font-size="17" fill="#4b6278" text-anchor="start" font-weight="400">The required gap is 5 cm. Track error measures the largest offset from a reserved segment. One trial per condition.</text>
+</svg>

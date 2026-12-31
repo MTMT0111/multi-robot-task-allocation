@@ -2,21 +2,28 @@
 
 [English](README.md) · [![Replay checks](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml/badge.svg)](https://github.com/MTMT0111/multi-robot-task-allocation/actions/workflows/checks.yml) · [100 组明细](docs/sweep.csv)
 
-**三台车同时执行任务，能否一直保持足够的间距？** 九柱地图的 100 组布局中，97 组可以沿原路线同时或错峰出发。剩下三组保留原分工和访问顺序，改道或中途等待，再让三台差速车在同一个 Gazebo 世界里执行。
+**三台车只在路径有冲突时互相等待，能节省多少时间？** 在三组无法靠错峰出发解决的布局中，保持分工、顺序和重规划后的路线一致。把每走一格都等齐三台车改成只在冲突路段等待，每组提前 **14.10 至 19.58 秒**完工，没有任务比原来更晚开始。代价是两组布局的车身间距缩小。
 
-**[下载离线回放](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/fleet-player.zip)** · [原始位姿和速度指令](examples/fleet) · [仿真运行记录](https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/52714777138) · [复现实验](experiments/gazebo)
+**[下载九组离线回放](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/fleet-player.zip)** · [完工与服务时间明细](docs/coordination.csv) · [原始记录](examples/fleet) · [复现步骤](experiments/gazebo)
 
-解压后用浏览器打开 `fleet.html`。选择第 11 组，跳到最近时刻，可以看到第 29.64 秒 R2 与 R3 的车身边缘相距 **9.99 厘米**，要求至少留出 5 厘米。
+![三种控制方式的完工时间、最小车身净距与最大轨迹偏差](docs/coordination.svg)
 
-![三次仿真轨迹、最近车对和实测完工时间](docs/fleet.svg)
+解压后用浏览器打开 `fleet.html`，选 **Seed 63**，依次切换 **Barrier**（逐格同步）、**Local**（只等冲突车辆）与 **Stress**（加入干扰）。点击 **Closest pass** 跳到各组最接近的时刻。加入确认延迟与定位偏移后，车身最小净距降到 9.83 厘米，仍高于本例要求的 5 厘米。
 
-| 布局 | 计划完工 | 仿真完工 | 车身之间最小净距 | 车身离墙最小净距 |
+| 布局 | 逐格同步 | 只等冲突车辆 | 节省时间 | 最小车身净距变化 |
 | --- | ---: | ---: | ---: | ---: |
-| 11 | 66 秒 | 116.60 秒 | 9.99 厘米 | 14.38 厘米 |
-| 63 | 56 秒 | 97.58 秒 | 26.56 厘米 | 14.39 厘米 |
-| 83 | 78 秒 | 126.18 秒 | 10.45 厘米 | 14.37 厘米 |
+| 11 | 116.60 秒 | 97.02 秒 | 19.58 秒 | 9.99 → 24.29 厘米 |
+| 63 | 97.58 秒 | 83.48 秒 | 14.10 秒 | 26.56 → 10.38 厘米 |
+| 83 | 126.18 秒 | 110.36 秒 | 15.82 秒 | 10.45 → 10.43 厘米 |
 
-三组共 21 次到点停留、9 次返场均通过[回放核验](docs/fleet.csv)。每一步都要等三台车到位，转向、制动、停稳和等待队友都会增加耗时。车身中心相对当前规划线段的最大偏离为 5.60 毫米。每组只运行一次，控制器直接使用 50 Hz 仿真世界位姿。其余 97 组只做了几何检查。
+[控制器](experiments/gazebo/independent.py)等前车离开冲突路段和端点才放行，其他车辆可以单独推进。三车仍由中央控制器统一接收 50 Hz 同步位姿。[新增六次仿真](https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/52935004949)与[原三次仿真](https://github.com/MTMT0111/multi-robot-task-allocation/actions/runs/52714777138)每种条件各运行一次，63 次任务停留、27 次返场均通过复核。另 97 组布局只做了几何检查。
+
+```sh
+python -m tools.coordination --svg comparison.svg
+python -m tools.fleet_player --html fleet.html
+```
+
+在仓库根目录使用 Python 3.10 或更高版本，输出文件名须未被占用。若需检查车辆离墙距离，请按[复现说明](experiments/gazebo)检出指定版本的地图。
 
 ## 多走 2.4 米，能否让团队提前半分钟收工？
 
