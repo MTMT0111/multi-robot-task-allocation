@@ -5,7 +5,11 @@ from math import cos, dist, sin
 from .control import Fleet, HEADER, NS, ROBOTS, ZERO, steer
 from .dependencies import dependencies
 
+# Keep the original nine-drive comparison and player bound to their archive.
 POLICIES = ('barrier', 'local', 'stress')
+FACTORS = {'local': (False, False), 'delay': (True, False),
+           'offset': (False, True), 'stress': (True, True)}
+TRIAL_POLICIES = ('barrier', *FACTORS)
 STEP_HEADER = [HEADER[0], *(r+'_steps' for r in ROBOTS), *HEADER[2:]]
 
 
@@ -33,9 +37,10 @@ class IndependentFleet(Fleet):
     including explicit waits and service intervals.
     """
 
-    def __init__(self, plan, *, stress=False):
+    def __init__(self, plan, *, stress=False, delay=False, offset=False):
         super().__init__(plan)
-        self.stress = stress
+        self.delay = stress or delay
+        self.offset = stress or offset
         self.needs = dependencies(plan)
         self.times = {r: [] for r in ROBOTS}
         self.settling = dict.fromkeys(ROBOTS)
@@ -51,19 +56,19 @@ class IndependentFleet(Fleet):
         for peer, required in self.needs[r, step]:
             if required >= len(self.times[peer]):
                 return False
-            delay = delay_ns(peer, required) if self.stress else 0
+            delay = delay_ns(peer, required) if self.delay else 0
             if stamp < self.times[peer][required] + delay:
                 return False
         return True
 
     def step(self, stamp, poses):
         last = self.last
-        # Preserve the ground-truth emergency stop for both policies.
+        # Preserve the ground-truth emergency stop for every policy.
         self._observe(stamp, poses)
         if last is None:
             for times in self.times.values():
                 times.append(stamp)
-        if self.stress:
+        if self.offset:
             poses = displaced(poses, (stamp-self.boundaries[0])/NS)
         if not self.done and stamp-self.boundaries[-1] > 10*NS:
             raise TimeoutError(f'No vehicle advanced past {self.tick}')
@@ -101,6 +106,9 @@ class IndependentFleet(Fleet):
 
 
 def controller(plan, policy):
-    if policy not in POLICIES:
+    if policy == 'barrier':
+        return Fleet(plan)
+    if policy not in FACTORS:
         raise ValueError(f'Unknown policy {policy}')
-    return Fleet(plan) if policy == 'barrier' else IndependentFleet(plan, stress=policy == 'stress')
+    delay, offset = FACTORS[policy]
+    return IndependentFleet(plan, delay=delay, offset=offset)

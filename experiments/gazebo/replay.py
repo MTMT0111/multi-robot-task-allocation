@@ -12,7 +12,7 @@ import sys
 
 from .clearance import Clearance
 from .control import HEADER, NS, ROBOTS, xy
-from .independent import POLICIES, STEP_HEADER, controller
+from .independent import TRIAL_POLICIES, STEP_HEADER, controller
 from .scene import BODY_RADIUS, obstacles
 from tools.replan_study import SEEDS, case
 
@@ -144,7 +144,7 @@ def main(argv=None):
     parser.add_argument('--map', type=Path, help='Pinned trinary YAML for wall clearance')
     parser.add_argument('--trace', type=Path, help='One fresh poses.csv instead of archived drives')
     parser.add_argument('--seed', type=int, choices=SEEDS, help='Layout of the fresh trace')
-    parser.add_argument('--policy', choices=POLICIES, default='barrier')
+    parser.add_argument('--policy', choices=TRIAL_POLICIES, default='barrier')
     args = parser.parse_args(argv)
     if (args.trace is None) != (args.seed is None):
         parser.error('Use --trace and --seed together')

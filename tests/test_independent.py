@@ -6,7 +6,7 @@ from math import cos, sin
 import unittest
 
 from experiments.gazebo.control import ROBOTS, NS, ZERO
-from experiments.gazebo.independent import STEP_HEADER, controller, delay_ns
+from experiments.gazebo.independent import FACTORS, POLICIES, STEP_HEADER, controller, delay_ns
 from experiments.gazebo.replay import audit
 from tools.replan_study import case, SEEDS
 
@@ -37,7 +37,7 @@ class IndependentTests(unittest.TestCase):
     def test_all_recording_layouts(self):
         for seed in SEEDS:
             scene, plan = case(seed)
-            for policy in ('local', 'stress'):
+            for policy in (FACTORS if seed == 63 else ('local', 'stress')):
                 with self.subTest(seed=seed, policy=policy):
                     stream, drive = simulate(plan, policy)
                     report = audit(stream, scene, plan, policy=policy, detail=True)
@@ -46,9 +46,28 @@ class IndependentTests(unittest.TestCase):
                     self.assertEqual(report['elapsed_s'], max(report[r+'_home_s'] for r in ROBOTS))
                     for (robot, step), needs in drive.needs.items():
                         for peer, minimum in needs:
-                            delay = delay_ns(peer, minimum) if policy == 'stress' else 0
+                            delay = delay_ns(peer, minimum) if policy in ('delay', 'stress') else 0
                             self.assertGreaterEqual(drive.times[robot][step], drive.times[peer][minimum]+delay)
                     self.assertGreater(len(set(drive.tick)), 1)
+
+    def test_injections_are_independent(self):
+        _, plan = case(63)
+        self.assertEqual(POLICIES, ('barrier', 'local', 'stress'))
+        groups = {p: controller(plan, p) for p in FACTORS}
+        ref = groups['local']
+        start = {r: (*ref.target(r, 0), 0.) for r in ROBOTS}
+        commands = {p: group.step(0, start) for p, group in groups.items()}
+        self.assertEqual(commands['local'], commands['delay'])
+        self.assertEqual(commands['offset'], commands['stress'])
+        self.assertNotEqual(commands['offset'], commands['local'])
+        key = next(k for k, v in ref.needs.items() if v)
+        for p, group in groups.items():
+            self.assertEqual(group.paths, ref.paths)
+            self.assertEqual(group.needs, ref.needs)
+            for other, required in group.needs[key]:
+                group.times[other] = [n*NS for n in range(required)] + [100*NS]
+            self.assertEqual(group._clear(*key, 100*NS+20_000_000), p in ('local', 'offset'))
+            self.assertTrue(group._clear(*key, 100*NS+320_000_000))
 
     def test_release_waits_for_the_departure_edge(self):
         # R2 may approach (1,2) after R1 departs (1,1) toward (1,0).

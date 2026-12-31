@@ -19,7 +19,7 @@ from rclpy.parameter import Parameter
 from rclpy.qos import qos_profile_sensor_data
 
 from .control import HEADER, NS, ROBOTS, ZERO, closest
-from .independent import POLICIES, STEP_HEADER, controller as make_controller
+from .independent import TRIAL_POLICIES, STEP_HEADER, controller as make_controller
 from .scene import world
 from task_allocation import solve
 from task_allocation.replan import replan
@@ -27,11 +27,11 @@ from tools.sweep import layouts
 
 
 @contextmanager
-def simulation(folder, sdf):
+def simulation(folder, sdf, world_seed):
     path = folder/'fleet.world'
     path.write_text(sdf, encoding='utf8')
     with (folder/'server.log').open('xb') as log:
-        proc = subprocess.Popen(['gzserver', '--verbose', '--seed', '42', '-s',
+        proc = subprocess.Popen(['gzserver', '--verbose', '--seed', str(world_seed), '-s',
                                  'libgazebo_ros_init.so', str(path)],
                                 start_new_session=True, stdout=log, stderr=subprocess.STDOUT)
         try:
@@ -46,7 +46,7 @@ def simulation(folder, sdf):
                     proc.wait()
 
 
-def run(node, process, namespace, folder, plan, policy):
+def run(node, process, namespace, folder, plan, policy, layout, world_seed):
     controller = make_controller(plan, policy)
     latest, pending = {}, {}
     lows = []
@@ -110,7 +110,8 @@ def run(node, process, namespace, folder, plan, policy):
         finally:
             for r in ROBOTS:
                 publish(r, ZERO)
-    summary = dict(policy=policy, boundaries_ns=controller.boundaries, paired_frames=len(lows),
+    summary = dict(policy=policy, layout=layout, world_seed=world_seed,
+                   boundaries_ns=controller.boundaries, paired_frames=len(lows),
                    incomplete_stamps=dropped, observed_min_m=min(lows),
                    elapsed_s=(controller.boundaries[-1]-controller.boundaries[0])/NS)
     if policy != 'barrier':
@@ -124,8 +125,12 @@ def main():
     parser.add_argument('seed', type=int, choices=(11, 63, 83))
     parser.add_argument('map', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--policy', choices=POLICIES, default='barrier')
+    parser.add_argument('--policy', choices=TRIAL_POLICIES, default='barrier')
+    parser.add_argument('--world-seed', type=int, default=42,
+                        help='Gazebo seed, independent of the task layout')
     args = parser.parse_args()
+    if not 0 < args.world_seed < 2**31:
+        parser.error('Expected a positive 31-bit simulator seed')
     if os.getenv('ROS_LOCALHOST_ONLY') != '1' or os.getenv('ROS_DOMAIN_ID') != str(100+args.seed):
         raise SystemExit('Use the dedicated Gazebo runner')
     scene = next(s for n, s in layouts() if n == args.seed)
@@ -140,8 +145,8 @@ def main():
     rclpy.init(args=[])
     node = rclpy.create_node(namespace, parameter_overrides=[Parameter('use_sim_time', value=True)])
     try:
-        with simulation(folder, sdf) as process:
-            run(node, process, namespace, folder, plan, args.policy)
+        with simulation(folder, sdf, args.world_seed) as process:
+            run(node, process, namespace, folder, plan, args.policy, args.seed, args.world_seed)
     finally:
         node.destroy_node()
         rclpy.try_shutdown()
