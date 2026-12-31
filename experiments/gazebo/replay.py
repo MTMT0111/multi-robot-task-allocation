@@ -11,7 +11,8 @@ from pathlib import Path
 import sys
 
 from .clearance import Clearance
-from .control import Fleet, HEADER, NS, ROBOTS, xy
+from .control import HEADER, NS, ROBOTS, xy
+from .independent import POLICIES, STEP_HEADER, controller
 from .scene import BODY_RADIUS, obstacles
 from tools.replan_study import SEEDS, case
 
@@ -28,35 +29,39 @@ def closest_pass(a, b, c, d):
     return hypot(x+t*u, y+t*v), t
 
 
-def samples(stream):
+def samples(stream, policy='barrier'):
     reader = csv.reader(stream)
-    if next(reader, None) != HEADER:
+    header = HEADER if policy == 'barrier' else STEP_HEADER
+    index = 2 if policy == 'barrier' else 4
+    if next(reader, None) != header:
         raise ValueError('Invalid telemetry header')
     for n, row in enumerate(reader, 2):
-        values = list(map(float, row[2:]))
-        if len(row) != len(HEADER) or not all(map(isfinite, values)):
+        values = list(map(float, row[index:]))
+        if len(row) != len(header) or not all(map(isfinite, values)):
             raise ValueError(f'Invalid telemetry at row {n}')
         poses = {r: tuple(values[i:i+3]) for r, i in zip(ROBOTS, range(0, 15, 5))}
         commands = {r: tuple(values[i:i+2]) for r, i in zip(ROBOTS, range(3, 15, 5))}
-        yield int(row[0]), int(row[1]), poses, commands
+        progress = int(row[1]) if index == 2 else tuple(map(int, row[1:index]))
+        yield int(row[0]), progress, poses, commands
 
 
-def audit(stream, scene, plan, walls=None):
+def audit(stream, scene, plan, walls=None, *, policy='barrier', detail=False):
     """Check all triples including the final stationary second, without resampling."""
-    fleet = Fleet(plan)
+    fleet = controller(plan, policy)
     previous = None
     frames = max_gap = 0
     worst = travel = 0.
     nearest = (float('inf'),)
     wall = float('inf')
-    for stamp, tick, poses, commands in samples(stream):
+    for stamp, tick, poses, commands in samples(stream, policy):
         frames += 1
-        start_tick = fleet.tick
+        start_ticks = (fleet.tick,)*3 if policy == 'barrier' else fleet.tick
+        moving = not fleet.done
         last = fleet.last
         expected = fleet.step(stamp, poses)
         if tick != fleet.tick:
             raise ValueError(f'Unexpected barrier at {stamp}')
-        for r in ROBOTS:
+        for r, start_tick in zip(ROBOTS, start_ticks):
             if any(not isclose(x, y, abs_tol=1e-9, rel_tol=0)
                    for x, y in zip(expected[r], commands[r])):
                 raise ValueError(f'{r} command mismatch at {stamp}')
@@ -75,7 +80,7 @@ def audit(stream, scene, plan, walls=None):
                 a, b = previous[r][:2], poses[r][:2]
                 if dist(a, b) > .35*gap/NS + .001:
                     raise ValueError(f'{r} pose discontinuity at {stamp}')
-                if start_tick < fleet.finish:
+                if moving:
                     travel += dist(a, b)
                 if walls is not None:
                     wall = min(wall, walls.distance(a, b))
@@ -84,18 +89,23 @@ def audit(stream, scene, plan, walls=None):
                 nearest = min(nearest, (distance, last-fleet.boundaries[0]+fraction*gap, a, b))
         previous = poses
 
-    times = fleet.boundaries
-    if not fleet.done or fleet.last-times[-1] < NS:
+    events = fleet.boundaries
+    if not fleet.done or fleet.last-events[-1] < NS:
         raise ValueError('Missing the final barrier or stationary second')
-    if any(b-a < NS for a, b in pairwise(times)):
-        raise ValueError('Short barrier interval')
     distance, instant, a, b = nearest
     if distance < REQUIRED_M or wall <= BODY_RADIUS:
         raise ValueError('Insufficient spacing along the recorded segments')
     jobs = {j['id']: j for j in scene['tasks']}
     completed = set()
+    timing = {}
     for route in plan['routes']:
         r = route['robot_id']
+        times = events if policy == 'barrier' else fleet.times[r]
+        if any(y-x < NS for x, y in pairwise(times)):
+            raise ValueError(f'Short interval for {r}')
+        timing[r+'_home_s'] = (times[len(route['cells'])-1]-events[0])/NS
+        if policy != 'barrier':
+            timing[r+'_blocked_s'] = fleet.blocked_ns[r]/NS
         if fleet.target(r, 0) != fleet.target(r, fleet.finish):
             raise ValueError(f'{r} route did not return to its base')
         for visit in route['visits']:
@@ -107,24 +117,26 @@ def audit(stream, scene, plan, walls=None):
                     or any(fleet.target(r, t) != xy(job['cell']) for t in range(first, end+1))):
                 raise ValueError(f'Invalid service for {name}')
             completed.add(name)
+            timing[name+'_start_s'] = (times[first]-events[0])/NS
     if completed != jobs.keys():
         raise ValueError('Missing service')
     return dict(frames=frames, max_gap_ms=max_gap/1e6, jobs=len(completed),
-                planned_s=fleet.finish, elapsed_s=(times[-1]-times[0])/NS,
+                planned_s=fleet.finish, elapsed_s=(events[-1]-events[0])/NS,
                 traveled_m=round(travel, 5), closest_pair=f'{a}/{b}',
                 closest_s=round(instant/NS, 5), min_center_m=round(distance, 6),
                 min_body_gap_m=round(distance-2*BODY_RADIUS, 6),
                 min_wall_gap_m=None if walls is None else round(wall-BODY_RADIUS, 6),
                 max_tracking_m=round(worst, 6),
                 max_return_error_m=round(max(dist(previous[r][:2], fleet.target(r, 0))
-                                             for r in ROBOTS), 6))
+                                             for r in ROBOTS), 6),
+                **(timing if detail else {}))
 
 
-def replay(seed, path, walls=None):
+def replay(seed, path, walls=None, *, policy='barrier', detail=False):
     scene, plan = case(seed)
     opener = gzopen if path.suffix == '.gz' else open
     with opener(path, 'rt', newline='', encoding='utf8') as stream:
-        return dict(seed=seed, **audit(stream, scene, plan, walls))
+        return dict(seed=seed, **audit(stream, scene, plan, walls, policy=policy, detail=detail))
 
 
 def main(argv=None):
@@ -132,13 +144,16 @@ def main(argv=None):
     parser.add_argument('--map', type=Path, help='Pinned trinary YAML for wall clearance')
     parser.add_argument('--trace', type=Path, help='One fresh poses.csv instead of archived drives')
     parser.add_argument('--seed', type=int, choices=SEEDS, help='Layout of the fresh trace')
+    parser.add_argument('--policy', choices=POLICIES, default='barrier')
     args = parser.parse_args(argv)
     if (args.trace is None) != (args.seed is None):
         parser.error('Use --trace and --seed together')
+    if not args.trace and args.policy != 'barrier':
+        parser.error('Choose a --trace and --seed to audit an independent run')
     try:
         walls = Clearance(obstacles(args.map)) if args.map else None
         if args.trace:
-            rows = [replay(args.seed, args.trace, walls)]
+            rows = [replay(args.seed, args.trace, walls, policy=args.policy, detail=True)]
         else:
             manifest = json.loads((CAPTURES/'source.json').read_text(encoding='utf8'))
             rows = []

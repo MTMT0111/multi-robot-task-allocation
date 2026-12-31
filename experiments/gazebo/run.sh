@@ -13,4 +13,4 @@ export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 export CYCLONEDDS_URI='<CycloneDDS><Domain Id="any"><Discovery><ParticipantIndex>auto</ParticipantIndex><MaxAutoParticipantIndex>32</MaxAutoParticipantIndex></Discovery></Domain></CycloneDDS>'
 export GAZEBO_MODEL_DATABASE_URI="" ALSOFT_DRIVERS=null
 trap 'if test -d "$out"; then dpkg-query -W "ros-humble-*" "gazebo*" > "$out/packages.tsv"; printf "%s\n" "${GITHUB_SHA:-local}" > "$out/source.txt"; fi' EXIT
-python3 -u -m experiments.gazebo.trial "$seed" "$map" "$out"
+python3 -u -m experiments.gazebo.trial "$seed" "$map" "$out" --policy "${4:-barrier}"

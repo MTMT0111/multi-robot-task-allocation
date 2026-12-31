@@ -18,7 +18,8 @@ import rclpy
 from rclpy.parameter import Parameter
 from rclpy.qos import qos_profile_sensor_data
 
-from .control import Fleet, HEADER, NS, ROBOTS, ZERO, closest
+from .control import HEADER, NS, ROBOTS, ZERO, closest
+from .independent import POLICIES, STEP_HEADER, controller as make_controller
 from .scene import world
 from task_allocation import solve
 from task_allocation.replan import replan
@@ -45,8 +46,8 @@ def simulation(folder, sdf):
                     proc.wait()
 
 
-def run(node, process, namespace, folder, plan):
-    controller = Fleet(plan)
+def run(node, process, namespace, folder, plan, policy):
+    controller = make_controller(plan, policy)
     latest, pending = {}, {}
     lows = []
     dropped = 0
@@ -59,7 +60,7 @@ def run(node, process, namespace, folder, plan):
 
     with (folder/'poses.csv').open('x', encoding='utf8', newline='') as stream:
         writer = csv.writer(stream, lineterminator='\n')
-        writer.writerow(HEADER)
+        writer.writerow(HEADER if policy == 'barrier' else STEP_HEADER)
 
         def receive(r, msg):
             nonlocal dropped
@@ -86,7 +87,7 @@ def run(node, process, namespace, folder, plan):
             tick = controller.tick
             commands = controller.step(stamp, poses)
             lows.append(closest(poses)[0])
-            row = [stamp, controller.tick]
+            row = [stamp, controller.tick] if policy == 'barrier' else [stamp, *controller.tick]
             for robot in ROBOTS:
                 publish(robot, commands[robot])
                 row.extend((*poses[robot], *commands[robot]))
@@ -109,9 +110,11 @@ def run(node, process, namespace, folder, plan):
         finally:
             for r in ROBOTS:
                 publish(r, ZERO)
-    summary = dict(boundaries_ns=controller.boundaries, paired_frames=len(lows),
+    summary = dict(policy=policy, boundaries_ns=controller.boundaries, paired_frames=len(lows),
                    incomplete_stamps=dropped, observed_min_m=min(lows),
                    elapsed_s=(controller.boundaries[-1]-controller.boundaries[0])/NS)
+    if policy != 'barrier':
+        summary.update(robot_boundaries_ns=controller.times, blocked_ns=controller.blocked_ns)
     (folder/'summary.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf8')
     print('Completed', summary['paired_frames'], 'frames,', summary['elapsed_s'], 's')
 
@@ -121,6 +124,7 @@ def main():
     parser.add_argument('seed', type=int, choices=(11, 63, 83))
     parser.add_argument('map', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--policy', choices=POLICIES, default='barrier')
     args = parser.parse_args()
     if os.getenv('ROS_LOCALHOST_ONLY') != '1' or os.getenv('ROS_DOMAIN_ID') != str(100+args.seed):
         raise SystemExit('Use the dedicated Gazebo runner')
@@ -137,7 +141,7 @@ def main():
     node = rclpy.create_node(namespace, parameter_overrides=[Parameter('use_sim_time', value=True)])
     try:
         with simulation(folder, sdf) as process:
-            run(node, process, namespace, folder, plan)
+            run(node, process, namespace, folder, plan, args.policy)
     finally:
         node.destroy_node()
         rclpy.try_shutdown()

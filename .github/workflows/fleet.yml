@@ -1,5 +1,12 @@
 name: Three-robot Gazebo trials
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Run the original barrier or compare independent controllers
+        type: choice
+        options: [independent, barrier]
+        default: independent
 
 permissions:
   contents: read
@@ -13,6 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         seed: [11, 63, 83]
+        policy: ${{ fromJSON(inputs.mode == 'barrier' && '["barrier"]' || '["local","stress"]') }}
     defaults:
       run:
         shell: bash
@@ -35,15 +43,15 @@ jobs:
       - name: Drive three robots in the same world
         run: |
           source /opt/ros/humble/setup.bash
-          bash experiments/gazebo/run.sh ${{ matrix.seed }} turtle/maps/my_map_trinary.yaml trial
+          bash experiments/gazebo/run.sh ${{ matrix.seed }} turtle/maps/my_map_trinary.yaml trial ${{ matrix.policy }}
       - name: Verify commands, service, separation and wall clearance
         run: |
-          python3 -m experiments.gazebo.replay --trace trial/poses.csv --seed ${{ matrix.seed }} --map turtle/maps/my_map_trinary.yaml | tee trial/audit.csv
+          python3 -m experiments.gazebo.replay --trace trial/poses.csv --seed ${{ matrix.seed }} --policy ${{ matrix.policy }} --map turtle/maps/my_map_trinary.yaml | tee trial/audit.csv
       - name: Save the plan, telemetry, SDF and simulator log
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: fleet-${{ matrix.seed }}
+          name: fleet-${{ matrix.seed }}-${{ matrix.policy }}
           path: trial/
           retention-days: 14
           if-no-files-found: warn

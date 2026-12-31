@@ -60,7 +60,7 @@ class Fleet:
     def done(self):
         return self.tick == self.finish and bool(self.boundaries)
 
-    def step(self, stamp, poses):
+    def _observe(self, stamp, poses):
         if type(stamp) is not int or stamp < 0:
             raise ValueError('Expected a nonnegative integer simulation stamp')
         if set(poses) != set(ROBOTS) or not all(len(p) == 3 and all(map(isfinite, p))
@@ -77,6 +77,9 @@ class Fleet:
         d, a, b = closest(poses)
         if d < GUARD_M:
             raise RuntimeError(f'Stop at {stamp}: {a}, {b} only {d:.4f} m apart')
+
+    def step(self, stamp, poses):
+        self._observe(stamp, poses)
         if self.done:
             return dict.fromkeys(ROBOTS, ZERO)
         if stamp-self.boundaries[-1] > 10*NS:
